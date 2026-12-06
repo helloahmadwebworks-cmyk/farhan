@@ -1,358 +1,626 @@
 (() => {
   'use strict';
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+  const hasLenis = typeof window.Lenis !== 'undefined';
+
+  if (hasGSAP) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
   /* ========================================================================
-     1. HERO VIEWPORT RETICLE & DISCIPLINE INDEX SWITCHER
+     1. SILKY LENIS SMOOTH SCROLL + GSAP TICKER SYNC
      ======================================================================== */
-  const heroViewport = document.getElementById('heroViewport');
-  const heroPreviewImg = document.getElementById('heroPreviewImg');
+  let lenis = null;
+
+  if (!prefersReducedMotion && hasLenis) {
+    lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+      wheelMultiplier: 0.95
+    });
+
+    if (hasGSAP) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+  }
+
+  // Smooth anchor scrolling across navigation & hero CTA
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const targetId = anchor.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+      const targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
+      e.preventDefault();
+      if (lenis) {
+        lenis.scrollTo(targetEl, { offset: 0, duration: 1.2 });
+      } else {
+        targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+    });
+  });
+
+  /* ========================================================================
+     2. HERO ENTRANCE CHOREOGRAPHY (LINE-BY-LINE MASKED REVEAL)
+     ======================================================================== */
+  function splitTextIntoMaskedLines(el) {
+    if (!el) return [];
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map((word) => `<span class="word-measure">${word}</span>`).join(' ');
+
+    const wordSpans = Array.from(el.querySelectorAll('.word-measure'));
+    const lines = [];
+    let currentLine = [];
+    let currentTop = null;
+
+    wordSpans.forEach((span) => {
+      const top = span.offsetTop;
+      if (currentTop === null || Math.abs(top - currentTop) <= 4) {
+        currentLine.push(span.textContent);
+        currentTop = top;
+      } else {
+        lines.push(currentLine.join(' '));
+        currentLine = [span.textContent];
+        currentTop = top;
+      }
+    });
+    if (currentLine.length) lines.push(currentLine.join(' '));
+
+    el.innerHTML = lines
+      .map((line) => `<span class="line-mask"><span class="line-inner">${line}</span></span>`)
+      .join('');
+
+    return Array.from(el.querySelectorAll('.line-inner'));
+  }
+
+  const siteHeader = document.getElementById('siteHeader');
+  const heroImg = document.querySelector('.hero-img');
   const heroEyebrow = document.getElementById('heroEyebrow');
-  const hudChannel = document.getElementById('hudChannel');
-  const hudCoords = document.getElementById('hudCoords');
-  const activeModuleCode = document.getElementById('activeModuleCode');
-  const mouseReticle = document.getElementById('mouseReticle');
-  const reticleReadout = document.getElementById('reticleReadout');
-  const coordX = document.getElementById('coordX');
-  const coordY = document.getElementById('coordY');
+  const heroHeadline = document.getElementById('heroHeadline');
+  const heroLink = document.getElementById('heroLink');
 
-  const disciplineItems = Array.from(document.querySelectorAll('.discipline-item'));
+  if (!prefersReducedMotion && hasGSAP) {
+    const headlineLines = splitTextIntoMaskedLines(heroHeadline);
 
-  function activateDiscipline(item) {
-    const previewSrc = item.dataset.preview;
-    const code = item.dataset.code || 'MOD_04';
-    const channel = item.dataset.channel || 'CH_04 // VFX_3D_ENV';
+    gsap.set([siteHeader, heroEyebrow, heroLink], { opacity: 0, y: 12 });
+    gsap.set(headlineLines, { yPercent: 100 });
+    gsap.set(heroImg, { scale: 1.08 });
 
-    disciplineItems.forEach((el) => {
-      const isTarget = el === item;
-      el.classList.toggle('is-active', isTarget);
-      const btn = el.querySelector('.discipline-btn');
-      const icon = el.querySelector('.disc-icon');
-      if (btn) btn.setAttribute('aria-expanded', String(isTarget));
-      if (icon) icon.textContent = isTarget ? '↗' : '+';
-    });
-
-    if (activeModuleCode) activeModuleCode.textContent = code;
-    if (hudChannel) hudChannel.textContent = channel;
-    if (heroEyebrow) heroEyebrow.textContent = `FPS: 24 // RES: 8K // ${code} ACTIVE`;
-
-    if (heroPreviewImg && previewSrc && !heroPreviewImg.getAttribute('src').endsWith(previewSrc)) {
-      heroPreviewImg.classList.add('is-switching');
-      setTimeout(() => {
-        heroPreviewImg.src = previewSrc;
-        heroPreviewImg.classList.remove('is-switching');
-      }, 140);
-    }
+    const heroTL = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTL
+      .to(heroImg, { scale: 1, duration: 1.6 }, 0)
+      .to(siteHeader, { opacity: 1, y: 0, duration: 0.9 }, 0.1)
+      .to(heroEyebrow, { opacity: 1, y: 0, duration: 0.85 }, 0.18)
+      .to(headlineLines, { yPercent: 0, duration: 1.05, stagger: 0.08 }, 0.24)
+      .to(heroLink, { opacity: 1, y: 0, duration: 0.85 }, 0.55);
   }
 
-  disciplineItems.forEach((item) => {
-    const btn = item.querySelector('.discipline-btn');
-    item.addEventListener('mouseenter', () => activateDiscipline(item));
-    if (btn) {
-      btn.addEventListener('click', () => activateDiscipline(item));
-    }
-  });
+  /* ========================================================================
+     3. FIXED HEADER COLOR INVERSION OVER LIGHT GALLERY PAPER
+     ======================================================================== */
+  const galleryBand = document.getElementById('galleryBand');
 
-  if (heroViewport) {
-    heroViewport.addEventListener('mousemove', (e) => {
-      const rect = heroViewport.getBoundingClientRect();
-      const relX = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
-      const relY = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
-
-      const x8k = Math.round((relX / rect.width) * 7680);
-      const y8k = Math.round((relY / rect.height) * 4320);
-
-      if (mouseReticle) {
-        mouseReticle.style.left = `${relX}px`;
-        mouseReticle.style.top = `${relY}px`;
-      }
-      if (reticleReadout) {
-        reticleReadout.textContent = `${String(x8k).padStart(4, '0')}:${String(y8k).padStart(4, '0')}`;
-      }
-      if (coordX) coordX.textContent = `X ${String(x8k).padStart(4, '0')}`;
-      if (coordY) coordY.textContent = `Y ${String(y8k).padStart(4, '0')}`;
-      if (hudCoords) hudCoords.textContent = `X: ${x8k} · Y: ${y8k} · Z: 0.00`;
+  if (hasGSAP && siteHeader && galleryBand) {
+    ScrollTrigger.create({
+      trigger: galleryBand,
+      start: 'top 44px',
+      end: 'bottom 44px',
+      onEnter: () => siteHeader.classList.add('is-light-bg'),
+      onLeave: () => siteHeader.classList.remove('is-light-bg'),
+      onEnterBack: () => siteHeader.classList.add('is-light-bg'),
+      onLeaveBack: () => siteHeader.classList.remove('is-light-bg')
     });
   }
 
   /* ========================================================================
-     2. NLE TIMELINE SCRUBBER (SYNCED WITH PAGE SCROLL & DRAGGABLE)
+     4. SCROLL-LINKED EDITORIAL CURTAIN REVEALS & IMAGE PARALLAX
      ======================================================================== */
-  const nleTimeline = document.getElementById('nleTimeline');
-  const nlePlayhead = document.getElementById('nlePlayhead');
-  const nleTimecode = document.getElementById('nleTimecode');
-  const TOTAL_SECONDS = 240; // 04:00 duration
+  const workFrames = Array.from(document.querySelectorAll('.work-frame'));
 
-  function formatTimecode(progress) {
-    const clamped = Math.max(0, Math.min(1, progress));
-    const totalFrames = Math.round(clamped * TOTAL_SECONDS * 24);
-    const mins = Math.floor(totalFrames / (24 * 60));
-    const secs = Math.floor((totalFrames / 24) % 60);
-    const frames = totalFrames % 24;
-    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
-  }
+  if (!prefersReducedMotion && hasGSAP) {
+    workFrames.forEach((frame) => {
+      const img = frame.querySelector('.parallax-img');
 
-  function updateTimelineFromScroll() {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-    if (nlePlayhead) nlePlayhead.style.left = `${progress * 100}%`;
-    if (nleTimecode) nleTimecode.textContent = formatTimecode(progress);
-    if (nleTimeline) nleTimeline.setAttribute('aria-valuenow', String(Math.round(progress * TOTAL_SECONDS)));
-  }
+      gsap.fromTo(
+        frame,
+        { clipPath: 'inset(8% 0% 8% 0%)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 1.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: frame,
+            start: 'top 86%',
+            once: true
+          }
+        }
+      );
 
-  function scrubToClientX(clientX) {
-    if (!nleTimeline) return;
-    const rect = nleTimeline.getBoundingClientRect();
-    const progress = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    window.scrollTo({ top: progress * maxScroll, behavior: 'auto' });
-  }
-
-  let isScrubbingNLE = false;
-  if (nleTimeline) {
-    nleTimeline.addEventListener('pointerdown', (e) => {
-      isScrubbingNLE = true;
-      nleTimeline.setPointerCapture(e.pointerId);
-      scrubToClientX(e.clientX);
+      if (img) {
+        gsap.set(img, { scale: 1.09 });
+        gsap.fromTo(
+          img,
+          { yPercent: -4 },
+          {
+            yPercent: 4,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: frame,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          }
+        );
+      }
     });
-    nleTimeline.addEventListener('pointermove', (e) => {
-      if (isScrubbingNLE) scrubToClientX(e.clientX);
-    });
-    nleTimeline.addEventListener('pointerup', () => {
-      isScrubbingNLE = false;
+
+    // Subtle About portrait & copy reveal
+    const aboutNodes = Array.from(document.querySelectorAll('.about-portrait-wrap, .about-copy'));
+    aboutNodes.forEach((node, idx) => {
+      gsap.fromTo(
+        node,
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          delay: idx * 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: node,
+            start: 'top 86%',
+            once: true
+          }
+        }
+      );
     });
   }
-
-  window.addEventListener('scroll', updateTimelineFromScroll, { passive: true });
-  updateTimelineFromScroll();
 
   /* ========================================================================
-     3. SELECTED WORKS HOVER TIMECODE & BEFORE / AFTER BREAKDOWN ENGINE
+     5. CUSTOM EDITORIAL HOVER CURSOR (DESKTOP ONLY)
      ======================================================================== */
-  const workCards = Array.from(document.querySelectorAll('.work-card'));
-  workCards.forEach((card) => {
-    const tcEl = card.querySelector('.work-tc');
-    if (!tcEl) return;
-    const baseText = tcEl.textContent;
-    let frameTimer = null;
-    let frame = 0;
+  const cursorLabel = document.getElementById('cursorLabel');
+  const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    card.addEventListener('mouseenter', () => {
-      frameTimer = setInterval(() => {
-        frame = (frame + 1) % 24;
-        tcEl.textContent = `${baseText.split('//')[0].trim().slice(0, -2)}${String(frame).padStart(2, '0')} // PLAYING 4K`;
-      }, 85);
+  if (isDesktopPointer && cursorLabel && hasGSAP && !prefersReducedMotion) {
+    const moveX = gsap.quickTo(cursorLabel, 'x', { duration: 0.25, ease: 'power3.out' });
+    const moveY = gsap.quickTo(cursorLabel, 'y', { duration: 0.25, ease: 'power3.out' });
+
+    window.addEventListener('pointermove', (e) => {
+      moveX(e.clientX);
+      moveY(e.clientY);
     });
 
-    card.addEventListener('mouseleave', () => {
-      clearInterval(frameTimer);
-      tcEl.textContent = baseText;
+    workFrames.forEach((frame) => {
+      frame.addEventListener('mouseenter', () => {
+        gsap.to(cursorLabel, { opacity: 1, scale: 1, duration: 0.22, ease: 'power3.out' });
+      });
+      frame.addEventListener('mouseleave', () => {
+        gsap.to(cursorLabel, { opacity: 0, scale: 0.92, duration: 0.18, ease: 'power3.out' });
+      });
+    });
+  }
+
+  /* ========================================================================
+     6. SELECTED WORK CASE STUDY LIGHTBOX
+     ======================================================================== */
+  const CASE_STUDIES = [
+    {
+      src: 'assets/work-01-horology.jpg',
+      alt: 'Macro mechanical chronograph watch on dark stone with sculpted specular lighting',
+      title: 'Chronos Atelier — Commercial Retouching & Grade',
+      category: 'Photo Editing & Color Pipeline',
+      client: 'Chronos Atelier',
+      role: 'Lead Retoucher & Colorist',
+      deliverables: 'Macro clean-up, 16-bit ACES grade, OOH print masters',
+      year: '2026',
+      summary: 'A tactile horology campaign focused on sub-millimeter metal grain fidelity, sapphire crystal reflection control, and balanced chiaroscuro contrast across print and digital billboards.'
+    },
+    {
+      src: 'assets/work-02-branding.jpg',
+      alt: 'Architectural print identity system and packaging specimen grid for Kinetik Press',
+      title: 'Kinetik Press — Monolithic Identity & Print',
+      category: 'Graphic Design & Packaging',
+      client: 'Kinetik Architectural Press',
+      role: 'Creative Director & Identity Designer',
+      deliverables: 'Brand architecture, typographic system, tactile packaging',
+      year: '2026',
+      summary: 'An enduring Swiss-inspired identity system translating architectural geometry into blind-debossed cotton paper volumes, tactile black sleeves, and calibrated vermilion spot accents.'
+    },
+    {
+      src: 'assets/work-03-corridor.jpg',
+      alt: 'Architectural concrete corridor lit by a dramatic overhead beam for Nocturne Films',
+      title: 'Nocturne Films — Editorial Cut & Soundscape',
+      category: 'Audio & Video Post-Production',
+      client: 'Nocturne Pictures',
+      role: 'Offline/Online Editor & Sound Designer',
+      deliverables: 'Director cut, foley synthesis, spatial mix, film finish',
+      year: '2026',
+      summary: 'Full offline-to-online editorial finishing and atmospheric spatial sound design for an architectural short film, pairing measured narrative pacing with deep monochrome contrast.'
+    },
+    {
+      src: 'assets/work-04-vfx.jpg',
+      alt: 'Photorealistic 3D kinetic titanium and dichroic glass sculpture for Obsidian Labs',
+      title: 'Obsidian Labs — Kinetic 3D & Optical VFX',
+      category: 'VFX & 3D Modeling',
+      client: 'Obsidian Spatial Labs',
+      role: '3D Look-Dev & VFX Supervisor',
+      deliverables: 'Hard-surface CGI assets, optical caustics, multi-EXR comp',
+      year: '2026',
+      summary: 'Custom NURBS engineering and spectral dispersion shaders crafted to visualize precision optical hardware with physically accurate caustics and zero artificial visual noise.'
+    }
+  ];
+
+  const lightbox = document.getElementById('caseLightbox');
+  const lightboxBody = document.getElementById('lightboxBody');
+  const lbCounter = document.getElementById('lbCounter');
+  const lbImage = document.getElementById('lbImage');
+  const lbCategory = document.getElementById('lbCategory');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbSummary = document.getElementById('lbSummary');
+  const lbClient = document.getElementById('lbClient');
+  const lbRole = document.getElementById('lbRole');
+  const lbDeliverables = document.getElementById('lbDeliverables');
+  const lbYear = document.getElementById('lbYear');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+  const lbClose = document.getElementById('lbClose');
+
+  let activeProjectIndex = 0;
+  let lastTriggerEl = null;
+
+  function applyLightboxContent(index) {
+    const normalized = (index + CASE_STUDIES.length) % CASE_STUDIES.length;
+    activeProjectIndex = normalized;
+    const item = CASE_STUDIES[normalized];
+
+    lbCounter.textContent = `0${normalized + 1} / 0${CASE_STUDIES.length}`;
+    lbImage.src = item.src;
+    lbImage.alt = item.alt;
+    lbCategory.textContent = item.category;
+    lbTitle.textContent = item.title;
+    lbSummary.textContent = item.summary;
+    lbClient.textContent = item.client;
+    lbRole.textContent = item.role;
+    lbDeliverables.textContent = item.deliverables;
+    lbYear.textContent = item.year;
+  }
+
+  function cycleLightbox(targetIndex) {
+    if (!prefersReducedMotion && hasGSAP && lightboxBody) {
+      gsap.to(lightboxBody, {
+        opacity: 0,
+        y: 8,
+        duration: 0.18,
+        ease: 'power2.in',
+        onComplete: () => {
+          applyLightboxContent(targetIndex);
+          gsap.fromTo(lightboxBody, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' });
+        }
+      });
+    } else {
+      applyLightboxContent(targetIndex);
+    }
+  }
+
+  function openLightbox(index, triggerEl) {
+    lastTriggerEl = triggerEl || document.activeElement;
+    applyLightboxContent(index);
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (lenis) lenis.stop();
+    if (cursorLabel && hasGSAP) gsap.set(cursorLabel, { opacity: 0 });
+
+    if (!prefersReducedMotion && hasGSAP) {
+      gsap.fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power3.out' });
+      gsap.fromTo(lightboxBody, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', delay: 0.05 });
+    }
+    lbClose.focus();
+  }
+
+  function closeLightbox() {
+    const finalizeClose = () => {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      if (lenis) lenis.start();
+      if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+        lastTriggerEl.focus();
+      }
+    };
+
+    if (!prefersReducedMotion && hasGSAP) {
+      gsap.to(lightbox, { opacity: 0, duration: 0.22, ease: 'power2.in', onComplete: finalizeClose });
+    } else {
+      finalizeClose();
+    }
+  }
+
+  document.querySelectorAll('[data-project-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openLightbox(Number(btn.dataset.projectId || 0), btn);
     });
   });
 
-  const BREAKDOWNS = {
-    0: {
+  if (lbPrev) lbPrev.addEventListener('click', () => cycleLightbox(activeProjectIndex - 1));
+  if (lbNext) lbNext.addEventListener('click', () => cycleLightbox(activeProjectIndex + 1));
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') cycleLightbox(activeProjectIndex - 1);
+    if (e.key === 'ArrowRight') cycleLightbox(activeProjectIndex + 1);
+  });
+
+  /* ========================================================================
+     7. CORE SERVICES ACCORDION (SMOOTH GSAP HEIGHT + THUMBNAIL FADE)
+     ======================================================================== */
+  const serviceRows = Array.from(document.querySelectorAll('[data-service-row]'));
+  let activeServiceRow = serviceRows.find((r) => r.classList.contains('is-open')) || serviceRows[0];
+
+  serviceRows.forEach((row) => {
+    const panel = row.querySelector('.service-panel');
+    if (!panel) return;
+    if (row === activeServiceRow) {
+      panel.style.height = 'auto';
+      panel.style.opacity = '1';
+    } else {
+      panel.style.height = '0px';
+      panel.style.opacity = '0';
+    }
+  });
+
+  function setOpenService(targetRow) {
+    if (!targetRow || targetRow === activeServiceRow) return;
+    const prevRow = activeServiceRow;
+    activeServiceRow = targetRow;
+
+    if (prevRow) {
+      prevRow.classList.remove('is-open');
+      const prevBtn = prevRow.querySelector('.service-trigger');
+      const prevPlus = prevRow.querySelector('.service-plus');
+      const prevPanel = prevRow.querySelector('.service-panel');
+      if (prevBtn) prevBtn.setAttribute('aria-expanded', 'false');
+      if (prevPlus) prevPlus.textContent = '+';
+
+      if (prevPanel) {
+        if (!prefersReducedMotion && hasGSAP) {
+          gsap.to(prevPanel, { height: 0, opacity: 0, duration: 0.35, ease: 'power3.out', overwrite: true });
+        } else {
+          prevPanel.style.height = '0px';
+          prevPanel.style.opacity = '0';
+        }
+      }
+    }
+
+    targetRow.classList.add('is-open');
+    const nextBtn = targetRow.querySelector('.service-trigger');
+    const nextPlus = targetRow.querySelector('.service-plus');
+    const nextPanel = targetRow.querySelector('.service-panel');
+    const nextThumb = targetRow.querySelector('.service-thumb img');
+    if (nextBtn) nextBtn.setAttribute('aria-expanded', 'true');
+    if (nextPlus) nextPlus.textContent = '−';
+
+    if (nextPanel) {
+      if (!prefersReducedMotion && hasGSAP) {
+        gsap.set(nextPanel, { height: 'auto' });
+        const targetH = nextPanel.offsetHeight;
+        gsap.fromTo(
+          nextPanel,
+          { height: 0, opacity: 0 },
+          {
+            height: targetH,
+            opacity: 1,
+            duration: 0.45,
+            ease: 'power3.out',
+            overwrite: true,
+            onComplete: () => {
+              nextPanel.style.height = 'auto';
+              ScrollTrigger.refresh();
+            }
+          }
+        );
+        if (nextThumb) {
+          gsap.fromTo(nextThumb, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' });
+        }
+      } else {
+        nextPanel.style.height = 'auto';
+        nextPanel.style.opacity = '1';
+      }
+    }
+  }
+
+  serviceRows.forEach((row) => {
+    const trigger = row.querySelector('.service-trigger');
+    if (trigger) {
+      trigger.addEventListener('click', () => setOpenService(row));
+    }
+    row.addEventListener('mouseenter', () => {
+      if (window.matchMedia('(hover: hover)').matches) {
+        setOpenService(row);
+      }
+    });
+  });
+
+  /* ========================================================================
+     8. BEFORE / AFTER PROOF FRAME (ENTRANCE GLIDE + POINTER DRAG)
+     ======================================================================== */
+  const PROOF_PLATES = {
+    retouch: {
       src: 'assets/breakdown-01-retouch.jpg',
-      modeClass: 'mode-logc',
-      afterClass: 'mode-teal-amber',
-      tealTint: true,
-      wireGrid: false,
-      beforeLabel: 'RAW LOG / UNGRADED',
-      afterLabel: 'FINAL 16-BIT GRADE & RETOUCH',
-      code: 'PASS_01 // EDITORIAL PORTRAIT',
-      title: '16-BIT RETOUCH & TEAL-AMBER GRADE',
-      desc: 'Frequency-separated micro-skin preservation, sculpted chiaroscuro contrast recovery, and cinema-calibrated teal-and-amber ACEScg color grading.',
-      input: '16-BIT MEDIUM FORMAT LOG',
-      pipeline: 'CAPTURE ONE + DAVINCI RESOLVE',
-      range: '15.4 STOPS RECOVERED'
+      altBefore: 'Camera original flat raw portrait exposure',
+      altAfter: 'Final studio color graded and retouched portrait',
+      beforeClass: 'mode-raw',
+      beforeLabel: 'Before (RAW)',
+      afterLabel: 'After (Final Grade)'
     },
-    1: {
-      src: 'assets/work-01-retouch.jpg',
-      modeClass: 'mode-wireframe',
-      afterClass: 'mode-clean-grade',
-      tealTint: false,
-      wireGrid: true,
-      beforeLabel: 'CLAY / WIREFRAME & Z-DEPTH',
-      afterLabel: 'FINAL PATH-TRACED BEAUTY',
-      code: 'PASS_02 // 3D CGI COMPOSITE',
-      title: 'SPECTRAL REFRACTION & MULTI-PASS CGI',
-      desc: 'Physically accurate amber borosilicate dispersion shaders, botanical micro-normal displacement, and 32-bit multi-EXR Nuke compositing.',
-      input: 'HOUDINI + C4D GEOMETRY CACHE',
-      pipeline: 'OCTANE / REDSHIFT + NUKE',
-      range: '32-BIT FLOAT MULTI-EXR'
-    },
-    2: {
+    vfx: {
       src: 'assets/hero-visual.jpg',
-      modeClass: 'mode-vfxplate',
-      afterClass: 'mode-clean-grade',
-      tealTint: false,
-      wireGrid: true,
-      beforeLabel: 'RAW PLATE + TRACKING GRID',
-      afterLabel: 'OPTICAL COMPOSITE & FLARE PASS',
-      code: 'PASS_03 // VFX CLEANUP',
-      title: 'OPTICAL RIG CLEANUP & PRISM FLARES',
-      desc: 'Anamorphic lens rig paint-out, optical prism beam synthesis, atmospheric particulate integration, and ACES film grain matching.',
-      input: 'ARRIRAW 4.5K ANAMORPHIC',
-      pipeline: 'NUKE STUDIO + MOCHA PRO',
-      range: 'ACEScg // 24.000 FPS'
+      altBefore: 'Unfinished optical rig plate before clean-up',
+      altAfter: 'Finished optical prism light composite',
+      beforeClass: 'mode-vfx-raw',
+      beforeLabel: 'Before (Raw Plate)',
+      afterLabel: 'After (Final Composite)'
     }
   };
 
-  const compareStage = document.getElementById('compareStage');
-  const compareBeforeWrap = document.getElementById('compareBeforeWrap');
-  const compareBeforeImg = document.getElementById('compareBeforeImg');
-  const compareAfterImg = document.getElementById('compareAfterImg');
-  const afterGradeTint = document.getElementById('afterGradeTint');
-  const compareDivider = document.getElementById('compareDivider');
-  const beforeWireGrid = document.getElementById('beforeWireGrid');
-  const beforeLabel = document.getElementById('beforeLabel');
-  const afterLabel = document.getElementById('afterLabel');
-  const bdProjectCode = document.getElementById('bdProjectCode');
-  const bdTitle = document.getElementById('bdTitle');
-  const bdDesc = document.getElementById('bdDesc');
-  const bdInput = document.getElementById('bdInput');
-  const bdPipeline = document.getElementById('bdPipeline');
-  const bdRange = document.getElementById('bdRange');
-  const bdPercent = document.getElementById('bdPercent');
+  const comparisonFrame = document.getElementById('comparisonFrame');
+  const proofBeforeLayer = document.getElementById('proofBeforeLayer');
+  const proofBeforeImg = document.getElementById('proofBeforeImg');
+  const proofAfterImg = document.getElementById('proofAfterImg');
+  const proofBeforeLabel = document.getElementById('proofBeforeLabel');
+  const proofAfterLabel = document.getElementById('proofAfterLabel');
+  const comparisonHandle = document.getElementById('comparisonHandle');
+  const proofTabs = Array.from(document.querySelectorAll('[data-proof]'));
 
-  const breakdownTabs = Array.from(document.querySelectorAll('[data-breakdown-tab]'));
-  const breakdownTriggers = Array.from(document.querySelectorAll('[data-breakdown-index]'));
-  const splitPresets = Array.from(document.querySelectorAll('[data-set-split]'));
-
-  function setSplitPercent(pct) {
-    const clamped = Math.max(4, Math.min(96, pct));
-    if (compareBeforeWrap) compareBeforeWrap.style.setProperty('--split', `${clamped}%`);
-    if (compareDivider) {
-      compareDivider.style.left = `${clamped}%`;
-      compareDivider.setAttribute('aria-valuenow', String(Math.round(clamped)));
+  function setComparisonSplit(percent) {
+    const clamped = Math.max(5, Math.min(95, percent));
+    if (proofBeforeLayer) proofBeforeLayer.style.setProperty('--split', `${clamped}%`);
+    if (comparisonHandle) {
+      comparisonHandle.style.left = `${clamped}%`;
+      comparisonHandle.setAttribute('aria-valuenow', String(Math.round(clamped)));
     }
-    if (bdPercent) bdPercent.textContent = `${Math.round(clamped)}%`;
   }
 
-  function loadBreakdown(index) {
-    const data = BREAKDOWNS[index];
-    if (!data) return;
-
-    breakdownTabs.forEach((tab) => {
-      const active = Number(tab.dataset.breakdownTab) === Number(index);
-      tab.classList.toggle('is-active', active);
-      tab.setAttribute('aria-selected', String(active));
+  if (!prefersReducedMotion && hasGSAP && comparisonFrame) {
+    const glideObj = { pct: 35 };
+    setComparisonSplit(35);
+    ScrollTrigger.create({
+      trigger: comparisonFrame,
+      start: 'top 76%',
+      once: true,
+      onEnter: () => {
+        gsap.to(glideObj, {
+          pct: 50,
+          duration: 1.05,
+          ease: 'power3.out',
+          onUpdate: () => setComparisonSplit(glideObj.pct)
+        });
+      }
     });
-
-    if (compareAfterImg) {
-      compareAfterImg.src = data.src;
-      compareAfterImg.className = `compare-img compare-after ${data.afterClass}`;
-    }
-    if (afterGradeTint) afterGradeTint.classList.toggle('is-active', Boolean(data.tealTint));
-    if (compareBeforeImg) {
-      compareBeforeImg.src = data.src;
-      compareBeforeImg.className = `compare-img compare-before ${data.modeClass}`;
-    }
-    if (beforeWireGrid) beforeWireGrid.classList.toggle('is-visible', data.wireGrid);
-    if (beforeLabel) beforeLabel.textContent = data.beforeLabel;
-    if (afterLabel) afterLabel.textContent = data.afterLabel;
-    if (bdProjectCode) bdProjectCode.textContent = data.code;
-    if (bdTitle) bdTitle.textContent = data.title;
-    if (bdDesc) bdDesc.textContent = data.desc;
-    if (bdInput) bdInput.textContent = data.input;
-    if (bdPipeline) bdPipeline.textContent = data.pipeline;
-    if (bdRange) bdRange.textContent = data.range;
-    setSplitPercent(50);
   }
 
-  breakdownTabs.forEach((tab) => {
-    tab.addEventListener('click', () => loadBreakdown(Number(tab.dataset.breakdownTab)));
-  });
+  proofTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.proof;
+      const plate = PROOF_PLATES[key];
+      if (!plate) return;
 
-  breakdownTriggers.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.breakdownIndex);
-      loadBreakdown(idx);
-      const section = document.getElementById('breakdown');
-      if (section) section.scrollIntoView({ behavior: 'smooth' });
+      proofTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+
+      if (proofAfterImg) {
+        proofAfterImg.src = plate.src;
+        proofAfterImg.alt = plate.altAfter;
+      }
+      if (proofBeforeImg) {
+        proofBeforeImg.src = plate.src;
+        proofBeforeImg.alt = plate.altBefore;
+        proofBeforeImg.className = `comparison-img comparison-before ${plate.beforeClass}`;
+      }
+      if (proofBeforeLabel) proofBeforeLabel.textContent = plate.beforeLabel;
+      if (proofAfterLabel) proofAfterLabel.textContent = plate.afterLabel;
+      setComparisonSplit(50);
     });
   });
 
-  splitPresets.forEach((btn) => {
-    btn.addEventListener('click', () => setSplitPercent(Number(btn.dataset.setSplit)));
-  });
-
-  let isDraggingSplit = false;
-  function updateSplitFromPointer(clientX) {
-    if (!compareStage) return;
-    const rect = compareStage.getBoundingClientRect();
+  let isDragging = false;
+  function updateComparisonFromX(clientX) {
+    if (!comparisonFrame) return;
+    const rect = comparisonFrame.getBoundingClientRect();
     const pct = ((clientX - rect.left) / rect.width) * 100;
-    setSplitPercent(pct);
+    setComparisonSplit(pct);
   }
 
-  if (compareStage) {
-    compareStage.addEventListener('pointerdown', (e) => {
-      isDraggingSplit = true;
-      compareStage.setPointerCapture(e.pointerId);
-      updateSplitFromPointer(e.clientX);
+  if (comparisonFrame) {
+    comparisonFrame.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      comparisonFrame.setPointerCapture(e.pointerId);
+      updateComparisonFromX(e.clientX);
     });
-    compareStage.addEventListener('pointermove', (e) => {
-      if (isDraggingSplit) updateSplitFromPointer(e.clientX);
+    comparisonFrame.addEventListener('pointermove', (e) => {
+      if (isDragging) updateComparisonFromX(e.clientX);
     });
-    compareStage.addEventListener('pointerup', () => {
-      isDraggingSplit = false;
+    comparisonFrame.addEventListener('pointerup', () => {
+      isDragging = false;
     });
   }
 
-  if (compareDivider) {
-    compareDivider.addEventListener('keydown', (e) => {
-      const current = Number(compareDivider.getAttribute('aria-valuenow') || 50);
-      if (e.key === 'ArrowLeft') setSplitPercent(current - 5);
-      if (e.key === 'ArrowRight') setSplitPercent(current + 5);
+  if (comparisonHandle) {
+    comparisonHandle.addEventListener('keydown', (e) => {
+      const current = Number(comparisonHandle.getAttribute('aria-valuenow') || 50);
+      if (e.key === 'ArrowLeft') setComparisonSplit(current - 5);
+      if (e.key === 'ArrowRight') setComparisonSplit(current + 5);
     });
   }
 
   /* ========================================================================
-     4. COMMISSION TERMINAL & COPY-TO-CLIPBOARD UPLINK
+     9. ONE-CLICK EMAIL COPY & CLIENT INQUIRY FORM
      ======================================================================== */
-  const copyEmailBtn = document.getElementById('copyEmailBtn');
-  const copyTag = document.getElementById('copyTag');
-  const terminalForm = document.getElementById('terminalForm');
-  const terminalStatus = document.getElementById('terminalStatus');
+  const footerEmailBtn = document.getElementById('footerEmailBtn');
+  const emailCopyStatus = document.getElementById('emailCopyStatus');
+  let copyTimer = null;
 
-  if (copyEmailBtn && copyTag) {
-    copyEmailBtn.addEventListener('click', async () => {
-      const email = copyEmailBtn.dataset.email || 'hello@blackoutstudio.in';
+  if (footerEmailBtn && emailCopyStatus) {
+    footerEmailBtn.addEventListener('click', async () => {
+      const email = footerEmailBtn.dataset.email || 'hello@blackoutstudio.in';
       try {
         await navigator.clipboard.writeText(email);
-        copyTag.textContent = '[COPIED TO CLIPBOARD]';
+        emailCopyStatus.textContent = 'Copied to clipboard ✓';
+        emailCopyStatus.classList.add('is-copied');
       } catch {
-        copyTag.textContent = '[MAILTO READY]';
         window.location.href = `mailto:${email}`;
+        emailCopyStatus.textContent = 'Opening mail client';
       }
-      setTimeout(() => {
-        copyTag.textContent = '[COPY]';
-      }, 2400);
+
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        emailCopyStatus.textContent = '';
+        emailCopyStatus.classList.remove('is-copied');
+      }, 2000);
     });
   }
 
-  if (terminalForm && terminalStatus) {
-    terminalForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = terminalForm.elements.name.value.trim();
-      const email = terminalForm.elements.email.value.trim();
-      const discipline = terminalForm.elements.discipline.value;
-      const brief = terminalForm.elements.brief.value.trim();
+  const inquiryForm = document.getElementById('inquiryForm');
+  const formStatus = document.getElementById('formStatus');
 
-      if (!name || !email || !discipline || !brief) {
-        terminalStatus.textContent = 'ERR // MISSING REQUIRED TELEMETRY FIELDS';
-        terminalStatus.style.color = '#D4A359';
+  if (inquiryForm && formStatus) {
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = inquiryForm.elements.name.value.trim();
+      const email = inquiryForm.elements.email.value.trim();
+      const service = inquiryForm.elements.service.value;
+      const brief = inquiryForm.elements.brief.value.trim();
+
+      if (!name || !email || !service || !brief) {
+        formStatus.textContent = 'Please complete your name, email, service needed, and brief.';
         return;
       }
 
-      const subject = encodeURIComponent(`COMMISSION BRIEF // ${discipline} — ${name}`);
+      const subject = encodeURIComponent(`Project Inquiry — ${service} (${name})`);
       const body = encodeURIComponent(
-        `01 // CLIENT NAME: ${name}\n02 // EMAIL: ${email}\n03 // DISCIPLINE: ${discipline}\n\n04 // PROJECT BRIEF:\n${brief}`
+        `Name: ${name}\nEmail: ${email}\nService Needed: ${service}\n\nBrief:\n${brief}`
       );
 
-      terminalStatus.textContent = `UPLINK ESTABLISHED // DISPATCHING TO FARHAN ANSARI (${discipline})`;
-      terminalStatus.style.color = '#D4A359';
+      formStatus.textContent = `Inquiry ready for Farhan Ansari (${service}). Opening your mail client — or write directly to hello@blackoutstudio.in.`;
       window.location.href = `mailto:hello@blackoutstudio.in?subject=${subject}&body=${body}`;
-      terminalForm.reset();
+      inquiryForm.reset();
     });
   }
 })();
