@@ -3,351 +3,668 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blackout Studio — Creative Direction &amp; Post-Production by Farhan Ansari</title>
-  <meta name="description" content="Blackout Studio is an independent creative and post-production practice led by Farhan Ansari. Commercial retouching, brand identity, film & audio post, and photorealistic 3D/VFX.">
+  <title>Blackout Studio — Farhan Ansari | Solo Creative &amp; Post-Production Studio</title>
+  <meta name="description" content="World-class visual production & creative direction by Farhan Ansari. Cinema-grade photo retouching, brand identity, commercial video & audio, and 3D/VFX.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Fixed 3-Point Editorial Navigation -->
-  <header class="site-header" id="siteHeader">
-    <a href="#top" class="brand-mark">Blackout Studio</a>
+  <!-- =====================================================================
+       SECTION 1: STICKY GLASS PILL NAVIGATION
+       ===================================================================== -->
+  <header class="nav-wrapper">
+    <nav class="glass-nav" aria-label="Primary Navigation">
+      <a href="#top" class="nav-brand">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="1.5" y="1.5" width="17" height="17" rx="4" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="6" y="6" width="8" height="8" rx="1.5" fill="#E5A93C"/>
+          </svg>
+        </span>
+        <span>Blackout Studio</span>
+      </a>
 
-    <nav class="site-nav" aria-label="Primary Navigation">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#process">Process</a>
+        <a href="#testimonials">Testimonials</a>
+      </div>
+
+      <button type="button" class="pill-btn pill-btn-sm pill-white" data-open-inquiry>
+        Hire me <span aria-hidden="true">↗</span>
+      </button>
     </nav>
-
-    <a href="#inquiry" class="header-cta">Start a Project ↗</a>
   </header>
 
-  <!-- Custom Desktop Hover Cursor Label (Works Only) -->
-  <div class="cursor-pill" id="cursorLabel" aria-hidden="true">VIEW CASE ↗</div>
-
-  <!-- =====================================================================
-       SECTION 1: FULL-BLEED EDITORIAL HERO
-       ===================================================================== -->
-  <section class="hero" id="top" aria-label="Introduction">
-    <div class="hero-media" aria-hidden="true">
-      <img
-        src="assets/hero-stage.jpg"
-        alt=""
-        class="hero-img"
-        decoding="async"
-        fetchpriority="high"
-      >
-      <div class="hero-scrim"></div>
-    </div>
-
-    <div class="hero-content">
-      <p class="hero-eyebrow" id="heroEyebrow">Farhan Ansari — Creative Direction &amp; Post-Production</p>
-      <h1 class="hero-headline" id="heroHeadline">Crafting iconic visuals, sound, and digital brand worlds.</h1>
-      <a href="#work" class="hero-link" id="heroLink">Explore Selected Work ↓</a>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       LIGHT GALLERY BAND (#F7F7F5) — HEADER COLOR INVERSION SCOPE
-       ===================================================================== -->
-  <main class="gallery-band" id="galleryBand">
-    <!-- SECTION 2: SELECTED WORKS — CURATED CLIENT SHOWCASE -->
-    <section class="gallery-section" id="work" aria-labelledby="workHeading">
-      <div class="container">
-        <div class="section-header-split">
-          <h2 class="section-heading" id="workHeading">Selected Work</h2>
-          <p class="section-subtext">A curated archive of commercial retouching, brand identity, film, and 3D.</p>
+  <main>
+    <!-- ===================================================================
+         SECTION 2: HIGH-TRUST SOLO-PRENEUR HERO
+         =================================================================== -->
+    <section class="hero-section" id="top">
+      <div class="container hero-container">
+        <div class="availability-pill" data-hero-anim>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Solo Creative Studio • Farhan Ansari</span>
         </div>
 
-        <div class="works-grid">
-          <!-- Column Left: 01 (16:10) & 03 (4:5) -->
-          <div class="works-column">
-            <article class="work-entry">
-              <button type="button" class="work-trigger" data-project-id="0" aria-label="View case study: Chronos Atelier">
-                <div class="work-frame ratio-16-10">
-                  <img src="assets/work-01-horology.jpg" alt="Macro mechanical chronograph watch on dark stone with sculpted specular lighting" class="parallax-img" loading="lazy">
-                </div>
-                <div class="work-caption">
-                  <h3 class="work-title">01. Chronos Atelier — Commercial Retouching &amp; Grade</h3>
-                  <p class="work-category">Photo Editing &amp; Color Pipeline</p>
-                </div>
-              </button>
-            </article>
+        <h1 class="hero-title" data-hero-anim>
+          World-class visual production &amp; creative direction
+          <span class="hero-accent-line">Creative post-production wizard</span>
+        </h1>
 
-            <article class="work-entry">
-              <button type="button" class="work-trigger" data-project-id="2" aria-label="View case study: Nocturne Films">
-                <div class="work-frame ratio-4-5">
-                  <img src="assets/work-03-corridor.jpg" alt="Architectural concrete corridor lit by a dramatic overhead beam for Nocturne Films" class="parallax-img" loading="lazy">
-                </div>
-                <div class="work-caption">
-                  <h3 class="work-title">03. Nocturne Films — Editorial Cut &amp; Soundscape</h3>
-                  <p class="work-category">Audio &amp; Video Post-Production</p>
-                </div>
-              </button>
-            </article>
-          </div>
+        <p class="hero-subheadline" data-hero-anim>
+          Helping ambitious brands, agencies, and creators deliver cinema-grade retouching, branding, video, and 3D/VFX—without the overhead of a traditional agency.
+        </p>
 
-          <!-- Column Right: 02 (4:5) & 04 (16:10) -->
-          <div class="works-column works-column-offset">
-            <article class="work-entry">
-              <button type="button" class="work-trigger" data-project-id="1" aria-label="View case study: Kinetik Press">
-                <div class="work-frame ratio-4-5">
-                  <img src="assets/work-02-branding.jpg" alt="Architectural print identity system and packaging specimen grid for Kinetik Press" class="parallax-img" loading="lazy">
-                </div>
-                <div class="work-caption">
-                  <h3 class="work-title">02. Kinetik Press — Monolithic Identity &amp; Print</h3>
-                  <p class="work-category">Graphic Design &amp; Packaging</p>
-                </div>
-              </button>
-            </article>
-
-            <article class="work-entry">
-              <button type="button" class="work-trigger" data-project-id="3" aria-label="View case study: Obsidian Labs">
-                <div class="work-frame ratio-16-10">
-                  <img src="assets/work-04-vfx.jpg" alt="Photorealistic 3D kinetic titanium and dichroic glass sculpture for Obsidian Labs" class="parallax-img" loading="lazy">
-                </div>
-                <div class="work-caption">
-                  <h3 class="work-title">04. Obsidian Labs — Kinetic 3D &amp; Optical VFX</h3>
-                  <p class="work-category">VFX &amp; 3D Modeling</p>
-                </div>
-              </button>
-            </article>
-          </div>
+        <div class="hero-cta-row" data-hero-anim>
+          <button type="button" class="pill-btn pill-amber" data-open-inquiry>
+            Work with me <span aria-hidden="true">↗</span>
+          </button>
+          <a href="#work" class="text-link-cta">
+            View Selected Work <span aria-hidden="true">↓</span>
+          </a>
         </div>
-      </div>
-    </section>
 
-    <!-- SECTION 3: CORE SERVICES — CLEAR & SCANNABLE -->
-    <section class="gallery-section services-section" id="services" aria-labelledby="servicesHeading">
-      <div class="container">
-        <div class="services-layout">
-          <div class="services-intro">
-            <h2 class="section-heading" id="servicesHeading">Capabilities</h2>
-            <p class="services-lead">Senior agency execution without layers of account management. Every project is handled directly by Farhan Ansari from initial direction to final master delivery.</p>
+        <!-- Social Proof Bar -->
+        <div class="social-proof-bar" data-hero-anim>
+          <div class="proof-clients">
+            <div class="avatar-stack" aria-hidden="true">
+              <img src="assets/avatars/avatar-1.jpg" alt="" width="38" height="38">
+              <img src="assets/avatars/avatar-2.jpg" alt="" width="38" height="38">
+              <img src="assets/avatars/avatar-3.jpg" alt="" width="38" height="38">
+              <img src="assets/avatars/avatar-4.jpg" alt="" width="38" height="38">
+            </div>
+            <div class="proof-copy">
+              <strong>150+ successful projects delivered</strong>
+              <a href="#testimonials" class="proof-anchor">Read testimonials ↓</a>
+            </div>
           </div>
 
-          <div class="services-accordion" id="servicesAccordion">
-            <div class="service-row is-open" data-service-row>
-              <button type="button" class="service-trigger" aria-expanded="true">
-                <span class="service-name">01 — Photo Editing &amp; Retouching</span>
-                <span class="service-plus" aria-hidden="true">−</span>
-              </button>
-              <div class="service-panel">
-                <div class="service-panel-inner">
-                  <div class="service-details">
-                    <p>High-end commercial skin and product retouching, campaign compositing, and 16-bit ACES color grading calibrated for print and global digital rollouts.</p>
-                    <p class="service-deliverables">Deliverables: Editorial campaigns, lookbooks, hero product stills, print-ready separations.</p>
-                  </div>
-                  <div class="service-thumb">
-                    <img src="assets/hover-01-portrait.jpg" alt="High-fashion beauty retouching and lighting preview" loading="lazy">
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="service-row" data-service-row>
-              <button type="button" class="service-trigger" aria-expanded="false">
-                <span class="service-name">02 — Graphic Designing &amp; Branding</span>
-                <span class="service-plus" aria-hidden="true">+</span>
-              </button>
-              <div class="service-panel">
-                <div class="service-panel-inner">
-                  <div class="service-details">
-                    <p>Visual identity systems, custom typography, luxury packaging architecture, and enduring brand guidelines designed with Swiss-editorial restraint.</p>
-                    <p class="service-deliverables">Deliverables: Identity systems, packaging specs, art direction, brand books.</p>
-                  </div>
-                  <div class="service-thumb">
-                    <img src="assets/hover-02-branding.jpg" alt="Dark luxury packaging and foil typography preview" loading="lazy">
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="service-row" data-service-row>
-              <button type="button" class="service-trigger" aria-expanded="false">
-                <span class="service-name">03 — Audio &amp; Video Editing</span>
-                <span class="service-plus" aria-hidden="true">+</span>
-              </button>
-              <div class="service-panel">
-                <div class="service-panel-inner">
-                  <div class="service-details">
-                    <p>Narrative commercial cuts, rhythmic editorial pacing, bespoke foley and sound design, and broadcast-compliant mixing and mastering.</p>
-                    <p class="service-deliverables">Deliverables: Brand films, director cuts, spatial audio stems, cinema mastering.</p>
-                  </div>
-                  <div class="service-thumb">
-                    <img src="assets/hover-03-audio.jpg" alt="Analog mastering console and cinema sound suite preview" loading="lazy">
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="service-row" data-service-row>
-              <button type="button" class="service-trigger" aria-expanded="false">
-                <span class="service-name">04 — VFX &amp; 3D Modeling</span>
-                <span class="service-plus" aria-hidden="true">+</span>
-              </button>
-              <div class="service-panel">
-                <div class="service-panel-inner">
-                  <div class="service-details">
-                    <p>Photorealistic hard-surface product CGI, architectural visualization, dynamic lighting studies, and seamless live-action visual effects.</p>
-                    <p class="service-deliverables">Deliverables: 3D product reveals, CGI environments, clean-up &amp; compositing.</p>
-                  </div>
-                  <div class="service-thumb">
-                    <img src="assets/hero-vfx-tunnel.jpg" alt="Photorealistic 3D automotive and architectural tunnel environment" loading="lazy">
-                  </div>
-                </div>
-              </div>
+          <div class="proof-partners">
+            <span class="proof-experience">5+ Years of Creative Direction &amp; Post-Production</span>
+            <div class="partner-strip" aria-label="Selected Client Partners">
+              <span>CHRONOS</span>
+              <span>KINETIK</span>
+              <span>NOCTURNE</span>
+              <span>OBSIDIAN</span>
+              <span>MAISON LUMIÈRE</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: RETOUCHING & VFX PROOF — MINIMAL BEFORE / AFTER -->
-    <section class="gallery-section proof-section" id="proof" aria-labelledby="proofHeading">
+    <!-- ===================================================================
+         SECTION 3: PORTFOLIO SHOWCASE — "A TASTE OF WHAT I CAN DO FOR YOU"
+         =================================================================== -->
+    <section class="section-block" id="work" aria-labelledby="workTitle">
       <div class="container">
-        <div class="section-header-split proof-header">
+        <div class="section-head" data-reveal>
           <div>
-            <h2 class="section-heading" id="proofHeading">Retouching &amp; Finishing Proof</h2>
-            <p class="proof-lead">Drag the vertical hairline to inspect raw camera captures against finished studio masters.</p>
+            <h2 class="section-title" id="workTitle">A taste of what I can do for you</h2>
+            <p class="section-subtitle">Check what I made — this is worth a thousand words about Blackout Studio.</p>
           </div>
-          <div class="proof-switch" role="tablist" aria-label="Comparison Plate Selector">
-            <button type="button" class="proof-tab is-active" data-proof="retouch" role="tab" aria-selected="true">Color &amp; Skin Retouch</button>
-            <button type="button" class="proof-tab" data-proof="vfx" role="tab" aria-selected="false">Optical VFX Clean-up</button>
+
+          <div class="filter-pills" role="tablist" aria-label="Filter Portfolio by Discipline">
+            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All Work</button>
+            <button type="button" class="filter-pill" data-filter="retouching" role="tab" aria-selected="false">Photo Retouching</button>
+            <button type="button" class="filter-pill" data-filter="branding" role="tab" aria-selected="false">Branding</button>
+            <button type="button" class="filter-pill" data-filter="audio-video" role="tab" aria-selected="false">Audio &amp; Video</button>
+            <button type="button" class="filter-pill" data-filter="vfx-3d" role="tab" aria-selected="false">VFX &amp; 3D</button>
           </div>
         </div>
 
-        <div class="comparison-frame" id="comparisonFrame">
-          <img src="assets/breakdown-01-retouch.jpg" alt="Final studio color graded and retouched portrait" class="comparison-img comparison-after mode-final" id="proofAfterImg">
+        <div class="portfolio-grid" id="portfolioGrid">
+          <!-- 01 -->
+          <article class="project-card" data-category="retouching" data-project-id="0" data-reveal>
+            <button type="button" class="project-trigger" aria-label="View Project: Chronos Atelier Horology">
+              <div class="project-media">
+                <img src="assets/work-01-horology.jpg" alt="Macro mechanical chronograph timepiece on dark basalt stone" loading="lazy">
+                <span class="hover-badge">View Project ↗</span>
+              </div>
+              <div class="project-meta">
+                <h3 class="project-title">Chronos Atelier — Macro Horology Campaign</h3>
+                <p class="project-tag">Photo Editing &amp; Retouching</p>
+              </div>
+            </button>
+          </article>
 
-          <div class="comparison-before-layer" id="proofBeforeLayer" style="--split: 50%;">
-            <img src="assets/breakdown-01-retouch.jpg" alt="Camera original flat raw exposure" class="comparison-img comparison-before mode-raw" id="proofBeforeImg">
+          <!-- 02 -->
+          <article class="project-card" data-category="retouching" data-project-id="1" data-reveal>
+            <button type="button" class="project-trigger" aria-label="View Project: Maison Lumière Editorial">
+              <div class="project-media">
+                <img src="assets/hover-01-portrait.jpg" alt="High-fashion beauty editorial portrait with sculptural contrast" loading="lazy">
+                <span class="hover-badge">View Project ↗</span>
+              </div>
+              <div class="project-meta">
+                <h3 class="project-title">Maison Lumière — Editorial Beauty Grade</h3>
+                <p class="project-tag">Photo Editing &amp; Retouching</p>
+              </div>
+            </button>
+          </article>
+
+          <!-- 03 -->
+          <article class="project-card" data-category="branding" data-project-id="2" data-reveal>
+            <button type="button" class="project-trigger" aria-label="View Project: Kinetik Press Identity">
+              <div class="project-media">
+                <img src="assets/work-02-branding.jpg" alt="Architectural monochrome identity and vermilion print system" loading="lazy">
+                <span class="hover-badge">View Project ↗</span>
+              </div>
+              <div class="project-meta">
+                <h3 class="project-title">Kinetik Press — Identity &amp; Print Architecture</h3>
+                <p class="project-tag">Brand Identity</p>
+              </div>
+            </button>
+          </article>
+
+          <!-- 04 -->
+          <article class="project-card" data-category="branding" data-project-id="3" data-reveal>
+            <button type="button" class="project-trigger" aria-label="View Project: Obsidian Elixir Packaging">
+              <div class="project-media">
+                <img src="assets/hover-02-branding.jpg" alt="Matte black luxury fragrance bottle with silver foil typography" loading="lazy">
+                <span class="hover-badge">View Project ↗</span>
+              </div>
+              <div class="project-meta">
+                <h3 class="project-title">Obsidian Elixir — Packaging &amp; Art Direction</h3>
+                <p class="project-tag">Brand Identity</p>
+              </div>
+            </button>
+          </article>
+
+          <!-- 05 -->
+          <article class="project-card" data-category="audio-video" data-project-id="4" data-reveal>
+            <button type="button" class="project-trigger" aria-label="View Project: Nocturne Films Cut">
+              <div class="project-media">
+                <img src="assets/work-03-corridor.jpg" alt="Brutalist concrete corridor cinema film still with overhead light beam" loading="lazy">
+                <span class="hover-badge">View Project ↗</span>
+              </div>
+              <div class="project-meta">
+                <h3 class="project-title">Nocturne Films — Director's Cut &amp; Grade</h3>
+                <p class="project-tag">Commercial Video &amp; Sound</p>
+              </div>
+            </button>
+          </article>
+
+          <!-- 06 -->
+          <article class="project-card" data-category="audio-video" data-project-id="5" data-reveal>
+            <button type="button" class="project-trigger" aria-label="View Project: Vespera Sound Suite">
+              <div class="project-media">
+                <img src="assets/hover-03-audio.jpg" alt="Analog mastering studio console with glowing VU meters" loading="lazy">
+                <span class="hover-badge">View Project ↗</span>
+              </div>
+              <div class="project-meta">
+                <h3 class="project-title">Vespera Sound — Spatial Mix &amp; Foley</h3>
+                <p class="project-tag">Commercial Video &amp; Sound</p>
+              </div>
+            </button>
+          </article>
+
+          <!-- 07 -->
+          <article class="project-card" data-category="vfx-3d" data-project-id="6" data-reveal>
+            <button type="button" class="project-trigger" aria-label="View Project: Obsidian Kinetic 3D">
+              <div class="project-media">
+                <img src="assets/work-04-vfx.jpg" alt="Photorealistic 3D anodized titanium rings and cyan optical core" loading="lazy">
+                <span class="hover-badge">View Project ↗</span>
+              </div>
+              <div class="project-meta">
+                <h3 class="project-title">Obsidian Labs — Hard-Surface Optical CGI</h3>
+                <p class="project-tag">VFX &amp; 3D Modeling</p>
+              </div>
+            </button>
+          </article>
+
+          <!-- 08 -->
+          <article class="project-card" data-category="vfx-3d" data-project-id="7" data-reveal>
+            <button type="button" class="project-trigger" aria-label="View Project: Valkyrie GT Tunnel">
+              <div class="project-media">
+                <img src="assets/hero-vfx-tunnel.jpg" alt="Concept sports coupe in a dark motion-blurred concrete tunnel" loading="lazy">
+                <span class="hover-badge">View Project ↗</span>
+              </div>
+              <div class="project-meta">
+                <h3 class="project-title">Valkyrie GT — Tunnel CGI &amp; Compositing</h3>
+                <p class="project-tag">VFX &amp; 3D Modeling</p>
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4: CORE SERVICES — "I BRING PROJECTS TO LIFE" (4 BENTO CARDS)
+         =================================================================== -->
+    <section class="section-block" id="capabilities" aria-labelledby="capTitle">
+      <div class="container">
+        <div class="section-head-centered" data-reveal>
+          <h2 class="section-title" id="capTitle">I bring projects to life</h2>
+          <p class="section-subtitle">End-to-end creative execution across four specialized disciplines, led personally by Farhan Ansari.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card" data-reveal>
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <circle cx="9" cy="9" r="2"/>
+                <path d="M21 15l-5-5L5 21"/>
+              </svg>
+            </div>
+            <h3>Photo Editing &amp; Retouching</h3>
+            <p>High-end commercial skin &amp; product retouching, editorial color grading, and campaign compositing calibrated for print and digital.</p>
+          </article>
+
+          <article class="bento-card" data-reveal>
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <h3>Graphic Designing &amp; Branding</h3>
+            <p>Complete visual identity systems, logos, tactile packaging, pitch decks, and social brand kits engineered for instant authority.</p>
+          </article>
+
+          <article class="bento-card" data-reveal>
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+            </div>
+            <h3>Audio &amp; Video Editing</h3>
+            <p>High-retention commercial edits, narrative pacing, bespoke sound design, voice cleanup, and broadcast-compliant audio mastering.</p>
+          </article>
+
+          <article class="bento-card" data-reveal>
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <h3>VFX &amp; 3D Modeling</h3>
+            <p>Photorealistic 3D product renders, architectural environments, motion graphics, and seamless visual effects integration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5: 5-STEP FRICTIONLESS PROCESS
+         =================================================================== -->
+    <section class="section-block" id="process" aria-labelledby="processTitle">
+      <div class="container">
+        <div class="section-head-centered" data-reveal>
+          <h2 class="section-title" id="processTitle">You're 5 steps away from your next visual breakthrough...</h2>
+          <p class="section-subtitle">Seamlessly extend your brand's creative capabilities with direct, transparent execution.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-card" data-reveal>
+            <span class="step-num">01</span>
+            <h3>Request</h3>
+            <p>Submit your project brief &amp; visual references in under two minutes.</p>
           </div>
 
-          <span class="comparison-label comparison-label-left" id="proofBeforeLabel">Before (RAW)</span>
-          <span class="comparison-label comparison-label-right" id="proofAfterLabel">After (Final Grade)</span>
-
-          <div class="comparison-handle" id="comparisonHandle" style="left: 50%;" role="slider" aria-label="Before and After Comparison" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" tabindex="0">
-            <span class="handle-line"></span>
-            <span class="handle-grip" aria-hidden="true">↔</span>
+          <div class="process-card" data-reveal>
+            <span class="step-num">02</span>
+            <h3>Estimate</h3>
+            <p>Get a clear fixed-scope quote &amp; production timeline within 24 hours.</p>
           </div>
+
+          <div class="process-card" data-reveal>
+            <span class="step-num">03</span>
+            <h3>Approve</h3>
+            <p>Lock the schedule, share raw assets, and kick off with a deposit.</p>
+          </div>
+
+          <div class="process-card" data-reveal>
+            <span class="step-num">04</span>
+            <h3>Production</h3>
+            <p>Crafted personally by Farhan with milestone previews &amp; clear feedback.</p>
+          </div>
+
+          <div class="process-card" data-reveal>
+            <span class="step-num">05</span>
+            <h3>Deliver</h3>
+            <p>Final 4K/8K master files, stems, and source exports handed over ready to ship.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 6: CLIENT TESTIMONIALS — "WHAT THEY SAY ABOUT ME"
+         =================================================================== -->
+    <section class="section-block" id="testimonials" aria-labelledby="testTitle">
+      <div class="container">
+        <div class="section-head-centered" data-reveal>
+          <h2 class="section-title" id="testTitle">What they say about me</h2>
+          <p class="section-subtitle">Trusted by creative directors, luxury founders, and production houses worldwide.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card" data-reveal>
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="quote">"Farhan saved our entire autumn campaign. His 16-bit watch retouching retained metallic grain we thought was lost on set, and he hit every deadline ahead of print."</p>
+            <div class="client-row">
+              <img src="assets/avatars/avatar-1.jpg" alt="Elena Vance" width="44" height="44">
+              <div>
+                <strong>Elena Vance</strong>
+                <span>Art Director, Chronos Atelier</span>
+              </div>
+              <span class="client-tag">Retouching</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card" data-reveal>
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="quote">"Working directly with Farhan feels like having an entire London post house in one room. Our brand film cut and spatial audio mix immediately elevated our launch."</p>
+            <div class="client-row">
+              <img src="assets/avatars/avatar-2.jpg" alt="Marcus Sterling" width="44" height="44">
+              <div>
+                <strong>Marcus Sterling</strong>
+                <span>Executive Producer, Nocturne Films</span>
+              </div>
+              <span class="client-tag">Video &amp; Audio</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card" data-reveal>
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="quote">"Blackout Studio turned a loose sketch into a cohesive identity system and packaging suite. Crisp typography, clear communication, zero agency fluff."</p>
+            <div class="client-row">
+              <img src="assets/avatars/avatar-3.jpg" alt="Claire Dubois" width="44" height="44">
+              <div>
+                <strong>Claire Dubois</strong>
+                <span>Founder, Maison Lumière</span>
+              </div>
+              <span class="client-tag">Branding</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card" data-reveal>
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="quote">"The 3D product renders Farhan delivered were indistinguishable from physical studio photography. He nailed optical glass caustics on the very first pass."</p>
+            <div class="client-row">
+              <img src="assets/avatars/avatar-4.jpg" alt="Soren Lindqvist" width="44" height="44">
+              <div>
+                <strong>Soren Lindqvist</strong>
+                <span>Head of Design, Obsidian Labs</span>
+              </div>
+              <span class="client-tag">VFX &amp; 3D</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card" data-reveal>
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="quote">"Speed and taste are rare in the same creative. Within 48 hours of sending our raw footage, Farhan sent back an edit with pacing and sound design that gave us chills."</p>
+            <div class="client-row">
+              <img src="assets/avatars/avatar-5.jpg" alt="Amara Okafor" width="44" height="44">
+              <div>
+                <strong>Amara Okafor</strong>
+                <span>Creative Lead, Kinetik Press</span>
+              </div>
+              <span class="client-tag">Audio &amp; Video</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card" data-reveal>
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="quote">"We've worked with Farhan across three consecutive product launches now. Consistent ACES color accuracy across stills, 3D, and film makes our brand look unmistakable."</p>
+            <div class="client-row">
+              <img src="assets/avatars/avatar-6.jpg" alt="Nadia Al-Mansoor" width="44" height="44">
+              <div>
+                <strong>Nadia Al-Mansoor</strong>
+                <span>Brand Director, Vespera</span>
+              </div>
+              <span class="client-tag">Full Direction</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 7: FOUNDER SPOTLIGHT & CREDENTIALS
+         =================================================================== -->
+    <section class="section-block" id="founder" aria-labelledby="founderTitle">
+      <div class="container">
+        <div class="section-head-centered" data-reveal>
+          <h2 class="section-title" id="founderTitle">Your friendly neighborhood creative director</h2>
+          <p class="section-subtitle">Direct collaboration with one accountable senior specialist from first brief to final master.</p>
+        </div>
+
+        <div class="founder-layout">
+          <!-- Left Card: Founder Profile -->
+          <div class="founder-card" data-reveal>
+            <div class="founder-top">
+              <div class="founder-avatar">
+                <img src="assets/practice-director.jpg" alt="Farhan Ansari working at a calibrated cinema grading suite" loading="lazy">
+              </div>
+              <div>
+                <div class="availability-pill availability-pill-sm">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  <span>Available for Hire</span>
+                </div>
+                <h3 class="founder-name">Farhan Ansari</h3>
+                <p class="founder-role">Founder &amp; Creative Director, Blackout Studio</p>
+              </div>
+            </div>
+
+            <p class="founder-bio">
+              Over the past five years, I've built Blackout Studio as an antidote to bloated agency pipelines—pairing technical mastery in 16-bit retouching, brand systems, sound design, and 3D/VFX with fast, direct communication. When you hire Blackout Studio, I'm the person in the chair crafting every pixel and frequency.
+            </p>
+
+            <button type="button" class="pill-btn pill-white" data-open-inquiry>
+              Get a Free Estimate <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <!-- Right Stack: 4 Mastery & Workflow Pillars -->
+          <div class="pillars-stack">
+            <div class="pillar-card" data-reveal>
+              <span class="pillar-num">01</span>
+              <div>
+                <h4>Cinema-Grade Color &amp; Retouch Pipeline</h4>
+                <p>16-bit RAW &amp; ACES color accuracy across print lookbooks, beauty stills, and luxury campaigns.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card" data-reveal>
+              <span class="pillar-num">02</span>
+              <div>
+                <h4>Broadcast &amp; Spatial Audio Mastering</h4>
+                <p>48kHz/24-bit studio sound design, foley layering, dialogue cleanup, and compliant commercial loudness.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card" data-reveal>
+              <span class="pillar-num">03</span>
+              <div>
+                <h4>Photorealistic 3D &amp; VFX Architecture</h4>
+                <p>Physically accurate lighting, hard-surface CGI modeling, and seamless multi-pass live-action compositing.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card" data-reveal>
+              <span class="pillar-num">04</span>
+              <div>
+                <h4>Direct Solo-Preneur Accountability</h4>
+                <p>Zero middlemen — work directly with Farhan from brief and raw footage intake to final 8K render.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 8A: PRE-FOOTER CONVERSION CTA BANNER
+         =================================================================== -->
+    <section class="section-block cta-section">
+      <div class="container">
+        <div class="conversion-banner" data-reveal>
+          <h2>Already have raw footage, assets, or a brand brief ready to elevate?</h2>
+          <p>Send over your files or outline your timeline—let's turn it into work your audience remembers.</p>
+          <button type="button" class="pill-btn pill-amber" data-open-inquiry>
+            Let's Talk <span aria-hidden="true">↗</span>
+          </button>
         </div>
       </div>
     </section>
   </main>
 
   <!-- =====================================================================
-       SECTION 5: ABOUT FARHAN ANSARI & DIRECT PROJECT INQUIRY
+       SECTION 8B: PRACTICAL STUDIO FOOTER
        ===================================================================== -->
-  <footer class="obsidian-footer" id="about">
+  <footer class="studio-footer">
     <div class="container">
-      <!-- Top Half: About -->
-      <div class="about-grid">
-        <div class="about-portrait-wrap">
-          <img src="assets/practice-director.jpg" alt="Farhan Ansari working at a calibrated cinema grading suite" class="about-portrait" loading="lazy">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <p class="footer-crafted">Crafted with passion by <strong>Farhan Ansari</strong></p>
+          <p class="footer-clock">Local time (IST) — <span id="istClock">--:-- --</span></p>
         </div>
 
-        <div class="about-copy">
-          <p class="about-eyebrow">About the Practice</p>
-          <h2 class="about-heading">Senior creative direction, executed directly.</h2>
-          <p class="about-text">Led by Farhan Ansari, Blackout Studio operates as a focused, independent practice partnering with luxury houses, cultural institutions, and creative directors worldwide. By eliminating layers of middlemen, every visual decision stays tightly aligned with the core idea.</p>
-          <p class="about-text">From initial creative direction and identity design to 16-bit finishing, sound design, and photorealistic 3D, each commission receives dedicated, start-to-finish craftsmanship built to international studio standards.</p>
-        </div>
-      </div>
-
-      <!-- Bottom Half: Frictionless Client Inquiry -->
-      <div class="inquiry-block" id="inquiry">
-        <div class="inquiry-grid">
-          <div class="inquiry-intro">
-            <h2 class="inquiry-heading">Have a project in mind?</h2>
-            <p class="inquiry-subtext">Share an outline of your timeline and deliverables. Direct response within one business day.</p>
+        <div class="footer-col">
+          <p class="footer-question">Got a question?</p>
+          <div class="footer-contact-actions">
+            <button type="button" class="footer-action-btn" id="copyEmailBtn" data-email="hello@blackoutstudio.in">
+              <span id="emailBtnText">Email to hello@blackoutstudio.in</span>
+            </button>
+            <a
+              href="https://wa.me/?text=Hi%20Farhan%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20Blackout%20Studio."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pill-btn pill-btn-sm pill-outline"
+            >
+              Chat via WhatsApp <span aria-hidden="true">↗</span>
+            </a>
           </div>
+        </div>
 
-          <form class="inquiry-form" id="inquiryForm" novalidate>
-            <div class="field-group">
-              <label for="clientName" class="field-label">Name</label>
-              <input type="text" id="clientName" name="name" placeholder="Your name or studio" required autocomplete="name">
-            </div>
-
-            <div class="field-group">
-              <label for="clientEmail" class="field-label">Email</label>
-              <input type="email" id="clientEmail" name="email" placeholder="you@company.com" required autocomplete="email">
-            </div>
-
-            <div class="field-group">
-              <label for="clientService" class="field-label">Service Needed</label>
-              <select id="clientService" name="service" required>
-                <option value="" disabled selected>Select a discipline</option>
-                <option value="Photo Editing & Retouching">01 — Photo Editing &amp; Retouching</option>
-                <option value="Graphic Designing & Branding">02 — Graphic Designing &amp; Branding</option>
-                <option value="Audio & Video Editing">03 — Audio &amp; Video Editing</option>
-                <option value="VFX & 3D Modeling">04 — VFX &amp; 3D Modeling</option>
-                <option value="Full Creative Direction">Full Creative Direction &amp; Finishing</option>
-              </select>
-            </div>
-
-            <div class="field-group">
-              <label for="clientBrief" class="field-label">Brief</label>
-              <textarea id="clientBrief" name="brief" rows="3" placeholder="Tell us about your project, timeline, and scope" required></textarea>
-            </div>
-
-            <div class="form-footer">
-              <button type="submit" class="btn-submit">Send Inquiry</button>
-              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-            </div>
-          </form>
+        <div class="footer-col footer-col-tags">
+          <span class="footer-question">Core Disciplines</span>
+          <div class="skill-tags">
+            <span>Retouching</span>
+            <span>Branding</span>
+            <span>Video &amp; Audio</span>
+            <span>VFX &amp; 3D</span>
+          </div>
         </div>
       </div>
 
-      <!-- Footer Bottom Bar -->
-      <div class="footer-bar">
-        <div class="footer-email-group">
-          <button type="button" class="footer-email-btn" id="footerEmailBtn" data-email="hello@blackoutstudio.in">hello@blackoutstudio.in</button>
-          <span class="email-copy-status" id="emailCopyStatus" aria-live="polite"></span>
-        </div>
+      <div class="footer-bottom">
+        <span>© 2026 Blackout Studio • Farhan Ansari</span>
         <div class="footer-socials">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://behance.net" target="_blank" rel="noopener noreferrer">Behance</a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="https://behance.net" target="_blank" rel="noopener noreferrer">Behance ↗</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       DISTRACTION-FREE CASE STUDY LIGHTBOX
+       MODAL 1: CASE STUDY PREVIEW MODAL
        ===================================================================== -->
-  <div class="lightbox" id="caseLightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
-    <div class="lightbox-top">
-      <span class="lightbox-counter" id="lbCounter">01 / 04</span>
-      <div class="lightbox-actions">
-        <button type="button" class="lb-btn" id="lbPrev">Previous</button>
-        <button type="button" class="lb-btn" id="lbNext">Next</button>
-        <button type="button" class="lb-btn" id="lbClose">Close</button>
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-badge" id="pmCategory"></span>
+        <div class="modal-nav-btns">
+          <button type="button" class="modal-icon-btn" id="pmPrev" aria-label="Previous project">←</button>
+          <button type="button" class="modal-icon-btn" id="pmNext" aria-label="Next project">→</button>
+          <button type="button" class="modal-icon-btn" id="pmClose" aria-label="Close modal">✕</button>
+        </div>
       </div>
-    </div>
-
-    <div class="lightbox-body" id="lightboxBody">
-      <div class="lightbox-media">
-        <img src="" alt="" id="lbImage">
+      <div class="modal-media">
+        <img src="" alt="" id="pmImg">
       </div>
-      <div class="lightbox-details">
-        <p class="lb-category" id="lbCategory"></p>
-        <h3 class="lb-title" id="lbTitle"></h3>
-        <p class="lb-summary" id="lbSummary"></p>
-        <dl class="lb-meta">
-          <div><dt>Client</dt><dd id="lbClient"></dd></div>
-          <div><dt>Role</dt><dd id="lbRole"></dd></div>
-          <div><dt>Deliverables</dt><dd id="lbDeliverables"></dd></div>
-          <div><dt>Year</dt><dd id="lbYear"></dd></div>
-        </dl>
+      <div class="modal-body">
+        <h3 id="pmTitle"></h3>
+        <p id="pmDesc"></p>
+        <div class="modal-meta-row">
+          <div><span>Client</span><strong id="pmClient"></strong></div>
+          <div><span>Deliverables</span><strong id="pmDeliverables"></strong></div>
+          <div><span>Year</span><strong id="pmYear"></strong></div>
+        </div>
+        <div class="modal-cta-wrap">
+          <button type="button" class="pill-btn pill-amber" id="pmInquireBtn">
+            Request Similar Project ↗
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Lenis Smooth Scroll + GSAP & ScrollTrigger -->
+  <!-- =====================================================================
+       MODAL 2: SLIDE-OVER PROJECT INQUIRY DRAWER
+       ===================================================================== -->
+  <div class="drawer-backdrop" id="inquiryDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <div class="availability-pill availability-pill-sm">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Typically replies within 24h</span>
+          </div>
+          <h2 id="drawerTitle">Start a Project with Farhan</h2>
+        </div>
+        <button type="button" class="modal-icon-btn" id="drawerClose" aria-label="Close inquiry drawer">✕</button>
+      </div>
+
+      <form class="drawer-form" id="inquiryForm" novalidate>
+        <div class="form-field">
+          <label for="inqName">Your Name</label>
+          <input type="text" id="inqName" name="name" placeholder="Jane Doe / Studio Name" required autocomplete="name">
+        </div>
+
+        <div class="form-field">
+          <label for="inqEmail">Email Address</label>
+          <input type="email" id="inqEmail" name="email" placeholder="you@company.com" required autocomplete="email">
+        </div>
+
+        <div class="form-field">
+          <label for="inqService">Service Needed</label>
+          <select id="inqService" name="service" required>
+            <option value="" disabled selected>Choose a discipline</option>
+            <option value="Photo Editing & Retouching">Photo Editing &amp; Retouching</option>
+            <option value="Graphic Designing & Branding">Graphic Designing &amp; Branding</option>
+            <option value="Audio & Video Editing">Audio &amp; Video Editing</option>
+            <option value="VFX & 3D Modeling">VFX &amp; 3D Modeling</option>
+            <option value="Full Creative Direction">Full Creative Direction &amp; Post</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="inqBrief">Project Brief &amp; Timeline</label>
+          <textarea id="inqBrief" name="brief" rows="4" placeholder="Share deliverables, references, or target launch date..." required></textarea>
+        </div>
+
+        <button type="submit" class="pill-btn pill-amber pill-full">
+          Send Project Request <span aria-hidden="true">↗</span>
+        </button>
+
+        <p class="drawer-status" id="drawerStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="drawer-direct">
+        <span>Prefer direct chat?</span>
+        <div class="drawer-direct-links">
+          <a href="mailto:hello@blackoutstudio.in">hello@blackoutstudio.in</a>
+          <span>•</span>
+          <a href="https://wa.me/?text=Hi%20Farhan%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20Blackout%20Studio." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Lenis + GSAP + ScrollTrigger -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>

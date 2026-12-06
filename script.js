@@ -10,15 +10,14 @@
   }
 
   /* ========================================================================
-     1. SILKY LENIS SMOOTH SCROLL + GSAP TICKER SYNC
+     1. LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER SYNC
      ======================================================================== */
   let lenis = null;
 
   if (!prefersReducedMotion && hasLenis) {
     lenis = new Lenis({
-      lerp: 0.085,
-      smoothWheel: true,
-      wheelMultiplier: 0.95
+      lerp: 0.09,
+      smoothWheel: true
     });
 
     if (hasGSAP) {
@@ -36,571 +35,293 @@
     }
   }
 
-  // Smooth anchor scrolling across navigation & hero CTA
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (e) => {
-      const targetId = anchor.getAttribute('href');
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href');
       if (!targetId || targetId === '#') return;
-      const targetEl = document.querySelector(targetId);
-      if (!targetEl) return;
+      const target = document.querySelector(targetId);
+      if (!target) return;
       e.preventDefault();
       if (lenis) {
-        lenis.scrollTo(targetEl, { offset: 0, duration: 1.2 });
+        lenis.scrollTo(target, { offset: -72, duration: 1.0 });
       } else {
-        targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       }
     });
   });
 
   /* ========================================================================
-     2. HERO ENTRANCE CHOREOGRAPHY (LINE-BY-LINE MASKED REVEAL)
+     2. GSAP HERO & SECTION SCROLL REVEALS
      ======================================================================== */
-  function splitTextIntoMaskedLines(el) {
-    if (!el) return [];
-    const words = el.textContent.trim().split(/\s+/);
-    el.innerHTML = words.map((word) => `<span class="word-measure">${word}</span>`).join(' ');
-
-    const wordSpans = Array.from(el.querySelectorAll('.word-measure'));
-    const lines = [];
-    let currentLine = [];
-    let currentTop = null;
-
-    wordSpans.forEach((span) => {
-      const top = span.offsetTop;
-      if (currentTop === null || Math.abs(top - currentTop) <= 4) {
-        currentLine.push(span.textContent);
-        currentTop = top;
-      } else {
-        lines.push(currentLine.join(' '));
-        currentLine = [span.textContent];
-        currentTop = top;
-      }
-    });
-    if (currentLine.length) lines.push(currentLine.join(' '));
-
-    el.innerHTML = lines
-      .map((line) => `<span class="line-mask"><span class="line-inner">${line}</span></span>`)
-      .join('');
-
-    return Array.from(el.querySelectorAll('.line-inner'));
-  }
-
-  const siteHeader = document.getElementById('siteHeader');
-  const heroImg = document.querySelector('.hero-img');
-  const heroEyebrow = document.getElementById('heroEyebrow');
-  const heroHeadline = document.getElementById('heroHeadline');
-  const heroLink = document.getElementById('heroLink');
-
   if (!prefersReducedMotion && hasGSAP) {
-    const headlineLines = splitTextIntoMaskedLines(heroHeadline);
-
-    gsap.set([siteHeader, heroEyebrow, heroLink], { opacity: 0, y: 12 });
-    gsap.set(headlineLines, { yPercent: 100 });
-    gsap.set(heroImg, { scale: 1.08 });
-
-    const heroTL = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    heroTL
-      .to(heroImg, { scale: 1, duration: 1.6 }, 0)
-      .to(siteHeader, { opacity: 1, y: 0, duration: 0.9 }, 0.1)
-      .to(heroEyebrow, { opacity: 1, y: 0, duration: 0.85 }, 0.18)
-      .to(headlineLines, { yPercent: 0, duration: 1.05, stagger: 0.08 }, 0.24)
-      .to(heroLink, { opacity: 1, y: 0, duration: 0.85 }, 0.55);
-  }
-
-  /* ========================================================================
-     3. FIXED HEADER COLOR INVERSION OVER LIGHT GALLERY PAPER
-     ======================================================================== */
-  const galleryBand = document.getElementById('galleryBand');
-
-  if (hasGSAP && siteHeader && galleryBand) {
-    ScrollTrigger.create({
-      trigger: galleryBand,
-      start: 'top 44px',
-      end: 'bottom 44px',
-      onEnter: () => siteHeader.classList.add('is-light-bg'),
-      onLeave: () => siteHeader.classList.remove('is-light-bg'),
-      onEnterBack: () => siteHeader.classList.add('is-light-bg'),
-      onLeaveBack: () => siteHeader.classList.remove('is-light-bg')
+    gsap.from('[data-hero-anim]', {
+      y: 22,
+      opacity: 0,
+      duration: 0.75,
+      stagger: 0.08,
+      ease: 'power3.out',
+      clearProps: 'transform'
     });
-  }
 
-  /* ========================================================================
-     4. SCROLL-LINKED EDITORIAL CURTAIN REVEALS & IMAGE PARALLAX
-     ======================================================================== */
-  const workFrames = Array.from(document.querySelectorAll('.work-frame'));
-
-  if (!prefersReducedMotion && hasGSAP) {
-    workFrames.forEach((frame) => {
-      const img = frame.querySelector('.parallax-img');
-
-      gsap.fromTo(
-        frame,
-        { clipPath: 'inset(8% 0% 8% 0%)' },
-        {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 1.1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: frame,
-            start: 'top 86%',
-            once: true
-          }
+    gsap.utils.toArray('[data-reveal]').forEach((el) => {
+      gsap.from(el, {
+        y: 24,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          once: true
         }
-      );
+      });
+    });
+  }
 
-      if (img) {
-        gsap.set(img, { scale: 1.09 });
+  /* ========================================================================
+     3. PORTFOLIO CATEGORY FILTERING (SMOOTH TRANSITIONS)
+     ======================================================================== */
+  const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
+  const projectCards = Array.from(document.querySelectorAll('.project-card'));
+
+  filterPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const category = pill.dataset.filter || 'all';
+
+      filterPills.forEach((p) => {
+        const active = p === pill;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-selected', String(active));
+      });
+
+      const visibleCards = [];
+      projectCards.forEach((card) => {
+        const matches = category === 'all' || card.dataset.category === category;
+        card.classList.toggle('is-hidden', !matches);
+        if (matches) visibleCards.push(card);
+      });
+
+      if (!prefersReducedMotion && hasGSAP && visibleCards.length) {
         gsap.fromTo(
-          img,
-          { yPercent: -4 },
-          {
-            yPercent: 4,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: frame,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true
-            }
-          }
+          visibleCards,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.45, stagger: 0.05, ease: 'power3.out', clearProps: 'transform' }
         );
       }
+      if (hasGSAP) ScrollTrigger.refresh();
     });
-
-    // Subtle About portrait & copy reveal
-    const aboutNodes = Array.from(document.querySelectorAll('.about-portrait-wrap, .about-copy'));
-    aboutNodes.forEach((node, idx) => {
-      gsap.fromTo(
-        node,
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.9,
-          delay: idx * 0.1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: node,
-            start: 'top 86%',
-            once: true
-          }
-        }
-      );
-    });
-  }
+  });
 
   /* ========================================================================
-     5. CUSTOM EDITORIAL HOVER CURSOR (DESKTOP ONLY)
+     4. CASE STUDY MODAL PREVIEW (8 PROJECTS)
      ======================================================================== */
-  const cursorLabel = document.getElementById('cursorLabel');
-  const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  if (isDesktopPointer && cursorLabel && hasGSAP && !prefersReducedMotion) {
-    const moveX = gsap.quickTo(cursorLabel, 'x', { duration: 0.25, ease: 'power3.out' });
-    const moveY = gsap.quickTo(cursorLabel, 'y', { duration: 0.25, ease: 'power3.out' });
-
-    window.addEventListener('pointermove', (e) => {
-      moveX(e.clientX);
-      moveY(e.clientY);
-    });
-
-    workFrames.forEach((frame) => {
-      frame.addEventListener('mouseenter', () => {
-        gsap.to(cursorLabel, { opacity: 1, scale: 1, duration: 0.22, ease: 'power3.out' });
-      });
-      frame.addEventListener('mouseleave', () => {
-        gsap.to(cursorLabel, { opacity: 0, scale: 0.92, duration: 0.18, ease: 'power3.out' });
-      });
-    });
-  }
-
-  /* ========================================================================
-     6. SELECTED WORK CASE STUDY LIGHTBOX
-     ======================================================================== */
-  const CASE_STUDIES = [
+  const PROJECTS = [
     {
       src: 'assets/work-01-horology.jpg',
-      alt: 'Macro mechanical chronograph watch on dark stone with sculpted specular lighting',
-      title: 'Chronos Atelier — Commercial Retouching & Grade',
-      category: 'Photo Editing & Color Pipeline',
+      title: 'Chronos Atelier — Macro Horology Campaign',
+      category: 'Photo Editing & Retouching',
       client: 'Chronos Atelier',
-      role: 'Lead Retoucher & Colorist',
-      deliverables: 'Macro clean-up, 16-bit ACES grade, OOH print masters',
+      deliverables: '16-bit macro retouching, ACES color grade, OOH print files',
       year: '2026',
-      summary: 'A tactile horology campaign focused on sub-millimeter metal grain fidelity, sapphire crystal reflection control, and balanced chiaroscuro contrast across print and digital billboards.'
+      desc: 'Sub-millimeter metallic grain cleanup, sapphire reflection control, and high-contrast chiaroscuro finishing for an international timepiece release.'
+    },
+    {
+      src: 'assets/hover-01-portrait.jpg',
+      title: 'Maison Lumière — Editorial Beauty Grade',
+      category: 'Photo Editing & Retouching',
+      client: 'Maison Lumière Paris',
+      deliverables: 'Frequency separation, editorial color grade, campaign stills',
+      year: '2026',
+      desc: 'Natural pore-preserving skin retouching paired with calibrated editorial lighting contrast for high-fashion digital and print spreads.'
     },
     {
       src: 'assets/work-02-branding.jpg',
-      alt: 'Architectural print identity system and packaging specimen grid for Kinetik Press',
-      title: 'Kinetik Press — Monolithic Identity & Print',
-      category: 'Graphic Design & Packaging',
+      title: 'Kinetik Press — Identity & Print Architecture',
+      category: 'Brand Identity',
       client: 'Kinetik Architectural Press',
-      role: 'Creative Director & Identity Designer',
-      deliverables: 'Brand architecture, typographic system, tactile packaging',
+      deliverables: 'Visual identity, typography system, custom packaging specs',
       year: '2026',
-      summary: 'An enduring Swiss-inspired identity system translating architectural geometry into blind-debossed cotton paper volumes, tactile black sleeves, and calibrated vermilion spot accents.'
+      desc: 'Monolithic identity system translating Swiss architectural grids into blind-debossed cotton volumes and calibrated Pantone spot accents.'
+    },
+    {
+      src: 'assets/hover-02-branding.jpg',
+      title: 'Obsidian Elixir — Packaging & Art Direction',
+      category: 'Brand Identity',
+      client: 'Obsidian Fragrance House',
+      deliverables: 'Bottle typography, metallic foil system, launch key visuals',
+      year: '2026',
+      desc: 'Tactile dark luxury packaging pairing matte-anodized glass surfaces with brushed aluminum hardware and silver foil wordmarks.'
     },
     {
       src: 'assets/work-03-corridor.jpg',
-      alt: 'Architectural concrete corridor lit by a dramatic overhead beam for Nocturne Films',
-      title: 'Nocturne Films — Editorial Cut & Soundscape',
-      category: 'Audio & Video Post-Production',
+      title: 'Nocturne Films — Director’s Cut & Grade',
+      category: 'Commercial Video & Sound',
       client: 'Nocturne Pictures',
-      role: 'Offline/Online Editor & Sound Designer',
-      deliverables: 'Director cut, foley synthesis, spatial mix, film finish',
+      deliverables: 'Narrative assembly, 4K film finish, foley & spatial mix',
       year: '2026',
-      summary: 'Full offline-to-online editorial finishing and atmospheric spatial sound design for an architectural short film, pairing measured narrative pacing with deep monochrome contrast.'
+      desc: 'Measured architectural pacing, anamorphic monochrome grading, and atmospheric spatial sound design for an international brand film.'
+    },
+    {
+      src: 'assets/hover-03-audio.jpg',
+      title: 'Vespera Sound — Spatial Mix & Foley',
+      category: 'Commercial Video & Sound',
+      client: 'Vespera Studio',
+      deliverables: '48kHz/24-bit mastering, dialogue cleanup, commercial stems',
+      year: '2026',
+      desc: 'Analog-warm mastering and sample-accurate commercial audio finishing engineered for cinema and broadcast streaming.'
     },
     {
       src: 'assets/work-04-vfx.jpg',
-      alt: 'Photorealistic 3D kinetic titanium and dichroic glass sculpture for Obsidian Labs',
-      title: 'Obsidian Labs — Kinetic 3D & Optical VFX',
+      title: 'Obsidian Labs — Hard-Surface Optical CGI',
       category: 'VFX & 3D Modeling',
       client: 'Obsidian Spatial Labs',
-      role: '3D Look-Dev & VFX Supervisor',
-      deliverables: 'Hard-surface CGI assets, optical caustics, multi-EXR comp',
+      deliverables: 'NURBS 3D assets, caustic shaders, multi-pass EXR comp',
       year: '2026',
-      summary: 'Custom NURBS engineering and spectral dispersion shaders crafted to visualize precision optical hardware with physically accurate caustics and zero artificial visual noise.'
+      desc: 'Photorealistic anodized titanium modeling and spectral glass dispersion engineered to launch next-generation optical hardware.'
+    },
+    {
+      src: 'assets/hero-vfx-tunnel.jpg',
+      title: 'Valkyrie GT — Tunnel CGI & Compositing',
+      category: 'VFX & 3D Modeling',
+      client: 'Valkyrie Automotive',
+      deliverables: 'CGI environment, motion-blur matchmove, final 8K compositing',
+      year: '2026',
+      desc: 'Full 3D concrete tunnel environment and anamorphic flare compositing built for an automotive launch hero film.'
     }
   ];
 
-  const lightbox = document.getElementById('caseLightbox');
-  const lightboxBody = document.getElementById('lightboxBody');
-  const lbCounter = document.getElementById('lbCounter');
-  const lbImage = document.getElementById('lbImage');
-  const lbCategory = document.getElementById('lbCategory');
-  const lbTitle = document.getElementById('lbTitle');
-  const lbSummary = document.getElementById('lbSummary');
-  const lbClient = document.getElementById('lbClient');
-  const lbRole = document.getElementById('lbRole');
-  const lbDeliverables = document.getElementById('lbDeliverables');
-  const lbYear = document.getElementById('lbYear');
-  const lbPrev = document.getElementById('lbPrev');
-  const lbNext = document.getElementById('lbNext');
-  const lbClose = document.getElementById('lbClose');
+  const projectModal = document.getElementById('projectModal');
+  const pmImg = document.getElementById('pmImg');
+  const pmCategory = document.getElementById('pmCategory');
+  const pmTitle = document.getElementById('pmTitle');
+  const pmDesc = document.getElementById('pmDesc');
+  const pmClient = document.getElementById('pmClient');
+  const pmDeliverables = document.getElementById('pmDeliverables');
+  const pmYear = document.getElementById('pmYear');
+  const pmPrev = document.getElementById('pmPrev');
+  const pmNext = document.getElementById('pmNext');
+  const pmClose = document.getElementById('pmClose');
+  const pmInquireBtn = document.getElementById('pmInquireBtn');
 
   let activeProjectIndex = 0;
   let lastTriggerEl = null;
 
-  function applyLightboxContent(index) {
-    const normalized = (index + CASE_STUDIES.length) % CASE_STUDIES.length;
+  function renderProjectModal(index) {
+    const normalized = (index + PROJECTS.length) % PROJECTS.length;
     activeProjectIndex = normalized;
-    const item = CASE_STUDIES[normalized];
+    const item = PROJECTS[normalized];
 
-    lbCounter.textContent = `0${normalized + 1} / 0${CASE_STUDIES.length}`;
-    lbImage.src = item.src;
-    lbImage.alt = item.alt;
-    lbCategory.textContent = item.category;
-    lbTitle.textContent = item.title;
-    lbSummary.textContent = item.summary;
-    lbClient.textContent = item.client;
-    lbRole.textContent = item.role;
-    lbDeliverables.textContent = item.deliverables;
-    lbYear.textContent = item.year;
+    pmImg.src = item.src;
+    pmImg.alt = item.title;
+    pmCategory.textContent = item.category;
+    pmTitle.textContent = item.title;
+    pmDesc.textContent = item.desc;
+    pmClient.textContent = item.client;
+    pmDeliverables.textContent = item.deliverables;
+    pmYear.textContent = item.year;
   }
 
-  function cycleLightbox(targetIndex) {
-    if (!prefersReducedMotion && hasGSAP && lightboxBody) {
-      gsap.to(lightboxBody, {
-        opacity: 0,
-        y: 8,
-        duration: 0.18,
-        ease: 'power2.in',
-        onComplete: () => {
-          applyLightboxContent(targetIndex);
-          gsap.fromTo(lightboxBody, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' });
-        }
-      });
-    } else {
-      applyLightboxContent(targetIndex);
-    }
-  }
-
-  function openLightbox(index, triggerEl) {
+  function openProjectModal(index, triggerEl) {
     lastTriggerEl = triggerEl || document.activeElement;
-    applyLightboxContent(index);
-    lightbox.hidden = false;
+    renderProjectModal(index);
+    projectModal.hidden = false;
     document.body.style.overflow = 'hidden';
     if (lenis) lenis.stop();
-    if (cursorLabel && hasGSAP) gsap.set(cursorLabel, { opacity: 0 });
-
     if (!prefersReducedMotion && hasGSAP) {
-      gsap.fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power3.out' });
-      gsap.fromTo(lightboxBody, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', delay: 0.05 });
+      gsap.fromTo('.modal-card', { opacity: 0, y: 20, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'power3.out' });
     }
-    lbClose.focus();
+    pmClose.focus();
   }
 
-  function closeLightbox() {
-    const finalizeClose = () => {
-      lightbox.hidden = true;
-      document.body.style.overflow = '';
-      if (lenis) lenis.start();
-      if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-        lastTriggerEl.focus();
-      }
-    };
-
-    if (!prefersReducedMotion && hasGSAP) {
-      gsap.to(lightbox, { opacity: 0, duration: 0.22, ease: 'power2.in', onComplete: finalizeClose });
-    } else {
-      finalizeClose();
+  function closeProjectModal() {
+    projectModal.hidden = true;
+    document.body.style.overflow = '';
+    if (lenis) lenis.start();
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
     }
   }
 
-  document.querySelectorAll('[data-project-id]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      openLightbox(Number(btn.dataset.projectId || 0), btn);
-    });
+  projectCards.forEach((card) => {
+    const trigger = card.querySelector('.project-trigger');
+    const idx = Number(card.dataset.projectId || 0);
+    if (trigger) {
+      trigger.addEventListener('click', () => openProjectModal(idx, trigger));
+    }
   });
 
-  if (lbPrev) lbPrev.addEventListener('click', () => cycleLightbox(activeProjectIndex - 1));
-  if (lbNext) lbNext.addEventListener('click', () => cycleLightbox(activeProjectIndex + 1));
-  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (pmPrev) pmPrev.addEventListener('click', () => renderProjectModal(activeProjectIndex - 1));
+  if (pmNext) pmNext.addEventListener('click', () => renderProjectModal(activeProjectIndex + 1));
+  if (pmClose) pmClose.addEventListener('click', closeProjectModal);
+  if (projectModal) {
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+  }
+
+  /* ========================================================================
+     5. SLIDE-OVER INQUIRY DRAWER & FORM SUBMISSION
+     ======================================================================== */
+  const inquiryDrawer = document.getElementById('inquiryDrawer');
+  const drawerClose = document.getElementById('drawerClose');
+  const inquiryForm = document.getElementById('inquiryForm');
+  const drawerStatus = document.getElementById('drawerStatus');
+  const inqService = document.getElementById('inqService');
+  const inqName = document.getElementById('inqName');
+
+  function openInquiryDrawer(preselectedService) {
+    if (!projectModal.hidden) closeProjectModal();
+    if (preselectedService && inqService) {
+      const matchOption = Array.from(inqService.options).find((o) =>
+        preselectedService.toLowerCase().includes(o.value.toLowerCase().split(' ')[0])
+      );
+      if (matchOption) inqService.value = matchOption.value;
+    }
+    inquiryDrawer.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (lenis) lenis.stop();
+    if (!prefersReducedMotion && hasGSAP) {
+      gsap.fromTo('.drawer-panel', { x: 48, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
+    }
+    if (inqName) inqName.focus();
+  }
+
+  function closeInquiryDrawer() {
+    inquiryDrawer.hidden = true;
+    document.body.style.overflow = '';
+    if (lenis) lenis.start();
+  }
+
+  document.querySelectorAll('[data-open-inquiry]').forEach((btn) => {
+    btn.addEventListener('click', () => openInquiryDrawer());
+  });
+
+  if (pmInquireBtn) {
+    pmInquireBtn.addEventListener('click', () => {
+      const currentCategory = PROJECTS[activeProjectIndex]?.category || '';
+      openInquiryDrawer(currentCategory);
+    });
+  }
+
+  if (drawerClose) drawerClose.addEventListener('click', closeInquiryDrawer);
+  if (inquiryDrawer) {
+    inquiryDrawer.addEventListener('click', (e) => {
+      if (e.target === inquiryDrawer) closeInquiryDrawer();
+    });
+  }
 
   document.addEventListener('keydown', (e) => {
-    if (!lightbox || lightbox.hidden) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') cycleLightbox(activeProjectIndex - 1);
-    if (e.key === 'ArrowRight') cycleLightbox(activeProjectIndex + 1);
-  });
-
-  /* ========================================================================
-     7. CORE SERVICES ACCORDION (SMOOTH GSAP HEIGHT + THUMBNAIL FADE)
-     ======================================================================== */
-  const serviceRows = Array.from(document.querySelectorAll('[data-service-row]'));
-  let activeServiceRow = serviceRows.find((r) => r.classList.contains('is-open')) || serviceRows[0];
-
-  serviceRows.forEach((row) => {
-    const panel = row.querySelector('.service-panel');
-    if (!panel) return;
-    if (row === activeServiceRow) {
-      panel.style.height = 'auto';
-      panel.style.opacity = '1';
-    } else {
-      panel.style.height = '0px';
-      panel.style.opacity = '0';
+    if (!projectModal.hidden) {
+      if (e.key === 'Escape') closeProjectModal();
+      if (e.key === 'ArrowLeft') renderProjectModal(activeProjectIndex - 1);
+      if (e.key === 'ArrowRight') renderProjectModal(activeProjectIndex + 1);
+    } else if (!inquiryDrawer.hidden && e.key === 'Escape') {
+      closeInquiryDrawer();
     }
   });
 
-  function setOpenService(targetRow) {
-    if (!targetRow || targetRow === activeServiceRow) return;
-    const prevRow = activeServiceRow;
-    activeServiceRow = targetRow;
-
-    if (prevRow) {
-      prevRow.classList.remove('is-open');
-      const prevBtn = prevRow.querySelector('.service-trigger');
-      const prevPlus = prevRow.querySelector('.service-plus');
-      const prevPanel = prevRow.querySelector('.service-panel');
-      if (prevBtn) prevBtn.setAttribute('aria-expanded', 'false');
-      if (prevPlus) prevPlus.textContent = '+';
-
-      if (prevPanel) {
-        if (!prefersReducedMotion && hasGSAP) {
-          gsap.to(prevPanel, { height: 0, opacity: 0, duration: 0.35, ease: 'power3.out', overwrite: true });
-        } else {
-          prevPanel.style.height = '0px';
-          prevPanel.style.opacity = '0';
-        }
-      }
-    }
-
-    targetRow.classList.add('is-open');
-    const nextBtn = targetRow.querySelector('.service-trigger');
-    const nextPlus = targetRow.querySelector('.service-plus');
-    const nextPanel = targetRow.querySelector('.service-panel');
-    const nextThumb = targetRow.querySelector('.service-thumb img');
-    if (nextBtn) nextBtn.setAttribute('aria-expanded', 'true');
-    if (nextPlus) nextPlus.textContent = '−';
-
-    if (nextPanel) {
-      if (!prefersReducedMotion && hasGSAP) {
-        gsap.set(nextPanel, { height: 'auto' });
-        const targetH = nextPanel.offsetHeight;
-        gsap.fromTo(
-          nextPanel,
-          { height: 0, opacity: 0 },
-          {
-            height: targetH,
-            opacity: 1,
-            duration: 0.45,
-            ease: 'power3.out',
-            overwrite: true,
-            onComplete: () => {
-              nextPanel.style.height = 'auto';
-              ScrollTrigger.refresh();
-            }
-          }
-        );
-        if (nextThumb) {
-          gsap.fromTo(nextThumb, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' });
-        }
-      } else {
-        nextPanel.style.height = 'auto';
-        nextPanel.style.opacity = '1';
-      }
-    }
-  }
-
-  serviceRows.forEach((row) => {
-    const trigger = row.querySelector('.service-trigger');
-    if (trigger) {
-      trigger.addEventListener('click', () => setOpenService(row));
-    }
-    row.addEventListener('mouseenter', () => {
-      if (window.matchMedia('(hover: hover)').matches) {
-        setOpenService(row);
-      }
-    });
-  });
-
-  /* ========================================================================
-     8. BEFORE / AFTER PROOF FRAME (ENTRANCE GLIDE + POINTER DRAG)
-     ======================================================================== */
-  const PROOF_PLATES = {
-    retouch: {
-      src: 'assets/breakdown-01-retouch.jpg',
-      altBefore: 'Camera original flat raw portrait exposure',
-      altAfter: 'Final studio color graded and retouched portrait',
-      beforeClass: 'mode-raw',
-      beforeLabel: 'Before (RAW)',
-      afterLabel: 'After (Final Grade)'
-    },
-    vfx: {
-      src: 'assets/hero-visual.jpg',
-      altBefore: 'Unfinished optical rig plate before clean-up',
-      altAfter: 'Finished optical prism light composite',
-      beforeClass: 'mode-vfx-raw',
-      beforeLabel: 'Before (Raw Plate)',
-      afterLabel: 'After (Final Composite)'
-    }
-  };
-
-  const comparisonFrame = document.getElementById('comparisonFrame');
-  const proofBeforeLayer = document.getElementById('proofBeforeLayer');
-  const proofBeforeImg = document.getElementById('proofBeforeImg');
-  const proofAfterImg = document.getElementById('proofAfterImg');
-  const proofBeforeLabel = document.getElementById('proofBeforeLabel');
-  const proofAfterLabel = document.getElementById('proofAfterLabel');
-  const comparisonHandle = document.getElementById('comparisonHandle');
-  const proofTabs = Array.from(document.querySelectorAll('[data-proof]'));
-
-  function setComparisonSplit(percent) {
-    const clamped = Math.max(5, Math.min(95, percent));
-    if (proofBeforeLayer) proofBeforeLayer.style.setProperty('--split', `${clamped}%`);
-    if (comparisonHandle) {
-      comparisonHandle.style.left = `${clamped}%`;
-      comparisonHandle.setAttribute('aria-valuenow', String(Math.round(clamped)));
-    }
-  }
-
-  if (!prefersReducedMotion && hasGSAP && comparisonFrame) {
-    const glideObj = { pct: 35 };
-    setComparisonSplit(35);
-    ScrollTrigger.create({
-      trigger: comparisonFrame,
-      start: 'top 76%',
-      once: true,
-      onEnter: () => {
-        gsap.to(glideObj, {
-          pct: 50,
-          duration: 1.05,
-          ease: 'power3.out',
-          onUpdate: () => setComparisonSplit(glideObj.pct)
-        });
-      }
-    });
-  }
-
-  proofTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const key = tab.dataset.proof;
-      const plate = PROOF_PLATES[key];
-      if (!plate) return;
-
-      proofTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-
-      if (proofAfterImg) {
-        proofAfterImg.src = plate.src;
-        proofAfterImg.alt = plate.altAfter;
-      }
-      if (proofBeforeImg) {
-        proofBeforeImg.src = plate.src;
-        proofBeforeImg.alt = plate.altBefore;
-        proofBeforeImg.className = `comparison-img comparison-before ${plate.beforeClass}`;
-      }
-      if (proofBeforeLabel) proofBeforeLabel.textContent = plate.beforeLabel;
-      if (proofAfterLabel) proofAfterLabel.textContent = plate.afterLabel;
-      setComparisonSplit(50);
-    });
-  });
-
-  let isDragging = false;
-  function updateComparisonFromX(clientX) {
-    if (!comparisonFrame) return;
-    const rect = comparisonFrame.getBoundingClientRect();
-    const pct = ((clientX - rect.left) / rect.width) * 100;
-    setComparisonSplit(pct);
-  }
-
-  if (comparisonFrame) {
-    comparisonFrame.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      comparisonFrame.setPointerCapture(e.pointerId);
-      updateComparisonFromX(e.clientX);
-    });
-    comparisonFrame.addEventListener('pointermove', (e) => {
-      if (isDragging) updateComparisonFromX(e.clientX);
-    });
-    comparisonFrame.addEventListener('pointerup', () => {
-      isDragging = false;
-    });
-  }
-
-  if (comparisonHandle) {
-    comparisonHandle.addEventListener('keydown', (e) => {
-      const current = Number(comparisonHandle.getAttribute('aria-valuenow') || 50);
-      if (e.key === 'ArrowLeft') setComparisonSplit(current - 5);
-      if (e.key === 'ArrowRight') setComparisonSplit(current + 5);
-    });
-  }
-
-  /* ========================================================================
-     9. ONE-CLICK EMAIL COPY & CLIENT INQUIRY FORM
-     ======================================================================== */
-  const footerEmailBtn = document.getElementById('footerEmailBtn');
-  const emailCopyStatus = document.getElementById('emailCopyStatus');
-  let copyTimer = null;
-
-  if (footerEmailBtn && emailCopyStatus) {
-    footerEmailBtn.addEventListener('click', async () => {
-      const email = footerEmailBtn.dataset.email || 'hello@blackoutstudio.in';
-      try {
-        await navigator.clipboard.writeText(email);
-        emailCopyStatus.textContent = 'Copied to clipboard ✓';
-        emailCopyStatus.classList.add('is-copied');
-      } catch {
-        window.location.href = `mailto:${email}`;
-        emailCopyStatus.textContent = 'Opening mail client';
-      }
-
-      clearTimeout(copyTimer);
-      copyTimer = setTimeout(() => {
-        emailCopyStatus.textContent = '';
-        emailCopyStatus.classList.remove('is-copied');
-      }, 2000);
-    });
-  }
-
-  const inquiryForm = document.getElementById('inquiryForm');
-  const formStatus = document.getElementById('formStatus');
-
-  if (inquiryForm && formStatus) {
+  if (inquiryForm && drawerStatus) {
     inquiryForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = inquiryForm.elements.name.value.trim();
@@ -609,18 +330,61 @@
       const brief = inquiryForm.elements.brief.value.trim();
 
       if (!name || !email || !service || !brief) {
-        formStatus.textContent = 'Please complete your name, email, service needed, and brief.';
+        drawerStatus.textContent = 'Please complete all fields before sending.';
         return;
       }
 
       const subject = encodeURIComponent(`Project Inquiry — ${service} (${name})`);
       const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nService Needed: ${service}\n\nBrief:\n${brief}`
+        `Name: ${name}\nEmail: ${email}\nService: ${service}\n\nBrief:\n${brief}`
       );
 
-      formStatus.textContent = `Inquiry ready for Farhan Ansari (${service}). Opening your mail client — or write directly to hello@blackoutstudio.in.`;
+      drawerStatus.textContent = 'Brief ready! Opening your email client for hello@blackoutstudio.in.';
       window.location.href = `mailto:hello@blackoutstudio.in?subject=${subject}&body=${body}`;
       inquiryForm.reset();
+    });
+  }
+
+  /* ========================================================================
+     6. LIVE REAL-TIME IST CLOCK & ONE-CLICK EMAIL COPY
+     ======================================================================== */
+  const istClock = document.getElementById('istClock');
+
+  function updateISTClock() {
+    if (!istClock) return;
+    try {
+      const formatted = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      }).format(new Date());
+      istClock.textContent = formatted;
+    } catch {
+      istClock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+  }
+
+  updateISTClock();
+  setInterval(updateISTClock, 15000);
+
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const emailBtnText = document.getElementById('emailBtnText');
+  let copyTimeout = null;
+
+  if (copyEmailBtn && emailBtnText) {
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.dataset.email || 'hello@blackoutstudio.in';
+      try {
+        await navigator.clipboard.writeText(email);
+        emailBtnText.textContent = 'Copied to clipboard ✓';
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+      clearTimeout(copyTimeout);
+      copyTimeout = setTimeout(() => {
+        emailBtnText.textContent = 'Email to hello@blackoutstudio.in';
+      }, 2200);
     });
   }
 })();
