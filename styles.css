@@ -400,6 +400,22 @@ textarea {
   color: var(--accent-amber);
 }
 
+.hero-accent-line.tech-text {
+  position: relative;
+  width: min(760px, 92vw);
+  height: clamp(56px, 7vw, 78px);
+  margin-inline: auto;
+  margin-top: 12px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.tech-text-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .hero-subheadline {
   margin-top: 24px;
   margin-inline: auto;
@@ -1921,5 +1937,25 @@ textarea {
   .drawer-sticky-footer {
     margin: auto -20px 0;
     padding: 16px 20px 22px;
+  }
+}
+
+/* ==========================================================================
+   FULL-VIEWPORT FLUID SPLASH CURSOR OVERLAY
+   ========================================================================== */
+.splash-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+  mix-blend-mode: screen;
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-cursor-canvas {
+    display: none;
   }
 }
