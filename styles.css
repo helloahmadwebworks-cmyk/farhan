@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BLACKOUT STUDIO — FLOW DESIGN AGENCY FUNNEL ARCHITECTURE
+   BLACKOUT STUDIO | FLOW DESIGN AGENCY FUNNEL ARCHITECTURE
    Canvas: #0A0A0B | Cards: #141416 | Accent: #E5A93C & #FFFFFF | Radius: 16-20px
    ========================================================================== */
 
@@ -316,7 +316,7 @@ textarea {
 }
 
 .brand-wordmark-img {
-  height: 56px;
+  height: 54px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -1857,7 +1857,7 @@ textarea {
 
 @media (max-width: 768px) {
   .brand-wordmark-img {
-    height: 44px;
+    height: 42px;
   }
 
   .nav-links {
