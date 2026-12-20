@@ -270,8 +270,38 @@
   const inqService = document.getElementById('inqService');
   const inqName = document.getElementById('inqName');
 
-  function openInquiryDrawer(preselectedService) {
+  const farhanDrawer = document.getElementById('farhanDrawer');
+  const farhanDrawerClose = document.getElementById('farhanDrawerClose');
+  const farhanToInquiryBtn = document.getElementById('farhanToInquiryBtn');
+
+  let lastDrawerTrigger = null;
+
+  function lockBodyScroll() {
+    document.body.style.overflow = 'hidden';
+    if (lenis) lenis.stop();
+  }
+
+  function unlockBodyScrollIfIdle() {
+    const modalOpen = projectModal && !projectModal.hidden;
+    const inquiryOpen = inquiryDrawer && !inquiryDrawer.hidden;
+    const farhanOpen = farhanDrawer && !farhanDrawer.hidden;
+    if (!modalOpen && !inquiryOpen && !farhanOpen) {
+      document.body.style.overflow = '';
+      if (lenis) lenis.start();
+    }
+  }
+
+  function closeMobileMenu() {
+    if (mobileNavPanel && mobileNavToggle) {
+      mobileNavPanel.hidden = true;
+      mobileNavToggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function openInquiryDrawer(preselectedService, triggerEl) {
+    closeMobileMenu();
     if (projectModal && !projectModal.hidden) closeProjectModal();
+    if (farhanDrawer && !farhanDrawer.hidden) farhanDrawer.hidden = true;
     if (preselectedService && inqService) {
       const matchOption = Array.from(inqService.options).find((o) =>
         preselectedService.toLowerCase().includes(o.value.toLowerCase().split(' ')[0])
@@ -279,36 +309,82 @@
       if (matchOption) inqService.value = matchOption.value;
     }
     if (!inquiryDrawer) return;
+    lastDrawerTrigger = triggerEl || document.activeElement;
     inquiryDrawer.hidden = false;
-    document.body.style.overflow = 'hidden';
-    if (lenis) lenis.stop();
-    if (!prefersReducedMotion && hasGSAP) {
-      gsap.fromTo('.drawer-panel', { x: 48, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
+    lockBodyScroll();
+    const panel = inquiryDrawer.querySelector('.drawer-panel');
+    if (!prefersReducedMotion && hasGSAP && panel) {
+      gsap.fromTo(panel, { x: 48, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power3.out', clearProps: 'transform' });
     }
     if (inqName) inqName.focus();
   }
 
-  function closeInquiryDrawer() {
+  function closeInquiryDrawer(restoreFocus = true) {
+    if (!inquiryDrawer || inquiryDrawer.hidden) return;
     inquiryDrawer.hidden = true;
-    document.body.style.overflow = '';
-    if (lenis) lenis.start();
+    unlockBodyScrollIfIdle();
+    if (restoreFocus && lastDrawerTrigger && typeof lastDrawerTrigger.focus === 'function') {
+      lastDrawerTrigger.focus();
+    }
+  }
+
+  function openFarhanDrawer(triggerEl) {
+    closeMobileMenu();
+    if (projectModal && !projectModal.hidden) closeProjectModal();
+    if (inquiryDrawer && !inquiryDrawer.hidden) inquiryDrawer.hidden = true;
+    if (!farhanDrawer) return;
+    lastDrawerTrigger = triggerEl || document.activeElement;
+    farhanDrawer.hidden = false;
+    lockBodyScroll();
+    const panel = farhanDrawer.querySelector('.drawer-panel');
+    if (!prefersReducedMotion && hasGSAP && panel) {
+      gsap.fromTo(panel, { x: 48, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power3.out', clearProps: 'transform' });
+    }
+    if (farhanDrawerClose) farhanDrawerClose.focus();
+  }
+
+  function closeFarhanDrawer(restoreFocus = true) {
+    if (!farhanDrawer || farhanDrawer.hidden) return;
+    farhanDrawer.hidden = true;
+    unlockBodyScrollIfIdle();
+    if (restoreFocus && lastDrawerTrigger && typeof lastDrawerTrigger.focus === 'function') {
+      lastDrawerTrigger.focus();
+    }
   }
 
   document.querySelectorAll('[data-open-inquiry]').forEach((btn) => {
-    btn.addEventListener('click', () => openInquiryDrawer());
+    btn.addEventListener('click', () => openInquiryDrawer(null, btn));
+  });
+
+  document.querySelectorAll('[data-open-farhan]').forEach((btn) => {
+    btn.addEventListener('click', () => openFarhanDrawer(btn));
   });
 
   if (pmInquireBtn) {
     pmInquireBtn.addEventListener('click', () => {
       const currentCategory = PROJECTS[activeProjectIndex]?.category || '';
-      openInquiryDrawer(currentCategory);
+      openInquiryDrawer(currentCategory, pmInquireBtn);
     });
   }
 
-  if (drawerClose) drawerClose.addEventListener('click', closeInquiryDrawer);
+  if (drawerClose) drawerClose.addEventListener('click', () => closeInquiryDrawer(true));
   if (inquiryDrawer) {
     inquiryDrawer.addEventListener('click', (e) => {
-      if (e.target === inquiryDrawer) closeInquiryDrawer();
+      if (e.target === inquiryDrawer) closeInquiryDrawer(true);
+    });
+  }
+
+  if (farhanDrawerClose) farhanDrawerClose.addEventListener('click', () => closeFarhanDrawer(true));
+  if (farhanDrawer) {
+    farhanDrawer.addEventListener('click', (e) => {
+      if (e.target === farhanDrawer) closeFarhanDrawer(true);
+    });
+  }
+
+  if (farhanToInquiryBtn) {
+    farhanToInquiryBtn.addEventListener('click', () => {
+      closeFarhanDrawer(false);
+      openInquiryDrawer(null, farhanToInquiryBtn);
     });
   }
 
@@ -317,8 +393,10 @@
       if (e.key === 'Escape') closeProjectModal();
       if (e.key === 'ArrowLeft') renderProjectModal(activeProjectIndex - 1);
       if (e.key === 'ArrowRight') renderProjectModal(activeProjectIndex + 1);
+    } else if (farhanDrawer && !farhanDrawer.hidden && e.key === 'Escape') {
+      closeFarhanDrawer(true);
     } else if (inquiryDrawer && !inquiryDrawer.hidden && e.key === 'Escape') {
-      closeInquiryDrawer();
+      closeInquiryDrawer(true);
     }
   });
 
@@ -335,10 +413,9 @@
       mobileNavToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
-    mobileNavPanel.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileNavPanel.hidden = true;
-        mobileNavToggle.setAttribute('aria-expanded', 'false');
+    mobileNavPanel.querySelectorAll('a, button').forEach((item) => {
+      item.addEventListener('click', () => {
+        closeMobileMenu();
       });
     });
   }
