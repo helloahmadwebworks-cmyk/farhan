@@ -12,6 +12,7 @@
       this.text = options.text || container.dataset.techText || container.textContent.trim();
       this.color = options.color || '#E5A93C';
       this.accentColor = options.accentColor || '#FFFFFF';
+      this.align = options.align || container.dataset.align || 'center';
       this.fontWeight = Number(options.fontWeight || container.dataset.fontWeight || 600);
       this.maxFontSize = Number(options.maxFontSize || container.dataset.fontSize || 38);
       this.dashLength = Number(options.dashLength || 4);
@@ -155,7 +156,12 @@
       const totalWidth = metrics.width;
       const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.72;
       const descent = metrics.actualBoundingBoxDescent || fontSize * 0.22;
-      const startX = (this.width - totalWidth) / 2;
+      const startX =
+        this.align === 'left'
+          ? 2
+          : this.align === 'right'
+            ? this.width - totalWidth - 2
+            : (this.width - totalWidth) / 2;
       const baseline = (this.height + ascent - descent) / 2;
 
       this.baseline = baseline;

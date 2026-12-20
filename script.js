@@ -122,18 +122,18 @@
       title: 'Macro Horology: Retouching & Grade',
       category: 'Photo Editing & Retouching',
       client: 'Luxury Timepiece Campaign',
-      deliverables: '16-bit macro retouching, ACES color grade, OOH print files',
+      deliverables: '16 bit macro retouching, ACES color grade, OOH print files',
       year: '2026',
-      desc: 'Sub-millimeter metallic grain cleanup, sapphire reflection control, and high-contrast chiaroscuro finishing for an international timepiece release.'
+      desc: 'Submillimeter metallic grain cleanup, sapphire reflection control, and high contrast chiaroscuro finishing for an international timepiece release.'
     },
     {
       src: 'assets/hover-01-portrait.jpg',
       title: 'Editorial Beauty: Skin & Color Grade',
       category: 'Photo Editing & Retouching',
-      client: 'High-Fashion Editorial',
+      client: 'High Fashion Editorial',
       deliverables: 'Frequency separation, editorial color grade, campaign stills',
       year: '2026',
-      desc: 'Natural pore-preserving skin retouching paired with calibrated editorial lighting contrast for high-fashion digital and print spreads.'
+      desc: 'Natural pore preserving skin retouching paired with calibrated editorial lighting contrast for high fashion digital and print spreads.'
     },
     {
       src: 'assets/work-02-branding.jpg',
@@ -142,7 +142,7 @@
       client: 'Architectural Publishing',
       deliverables: 'Visual identity, typography system, custom packaging specs',
       year: '2026',
-      desc: 'Monolithic identity system translating Swiss architectural grids into blind-debossed cotton volumes and calibrated Pantone spot accents.'
+      desc: 'Monolithic identity system translating Swiss architectural grids into blind debossed cotton volumes and calibrated Pantone spot accents.'
     },
     {
       src: 'assets/hover-02-branding.jpg',
@@ -151,7 +151,7 @@
       client: 'Luxury Fragrance Launch',
       deliverables: 'Bottle typography, metallic foil system, launch key visuals',
       year: '2026',
-      desc: 'Tactile dark luxury packaging pairing matte-anodized glass surfaces with brushed aluminum hardware and silver foil wordmarks.'
+      desc: 'Tactile dark luxury packaging pairing matte anodized glass surfaces with brushed aluminum hardware and silver foil wordmarks.'
     },
     {
       src: 'assets/work-03-corridor.jpg',
@@ -167,25 +167,25 @@
       title: 'Commercial Audio: Spatial Mix & Foley',
       category: 'Commercial Video & Sound',
       client: 'Broadcast & Commercial Audio',
-      deliverables: '48kHz/24-bit mastering, dialogue cleanup, commercial stems',
+      deliverables: '48kHz/24 bit mastering, dialogue cleanup, commercial stems',
       year: '2026',
-      desc: 'Analog-warm mastering and sample-accurate commercial audio finishing engineered for cinema and broadcast streaming.'
+      desc: 'Analog warm mastering and sample accurate commercial audio finishing engineered for cinema and broadcast streaming.'
     },
     {
       src: 'assets/work-04-vfx.jpg',
-      title: 'Hard-Surface Optical: 3D & CGI',
+      title: 'Hard Surface Optical: 3D & CGI',
       category: 'VFX & 3D Modeling',
       client: 'Spatial Optics Product Launch',
-      deliverables: 'NURBS 3D assets, caustic shaders, multi-pass EXR comp',
+      deliverables: 'NURBS 3D assets, caustic shaders, multi pass EXR comp',
       year: '2026',
-      desc: 'Photorealistic anodized titanium modeling and spectral glass dispersion engineered to launch next-generation optical hardware.'
+      desc: 'Photorealistic anodized titanium modeling and spectral glass dispersion engineered to launch next generation optical hardware.'
     },
     {
       src: 'assets/hero-vfx-tunnel.jpg',
       title: 'Automotive Tunnel: CGI & Compositing',
       category: 'VFX & 3D Modeling',
       client: 'Performance Automotive Campaign',
-      deliverables: 'CGI environment, motion-blur matchmove, final 8K compositing',
+      deliverables: 'CGI environment, motion blur matchmove, final 8K compositing',
       year: '2026',
       desc: 'Full 3D concrete tunnel environment and anamorphic flare compositing built for an automotive launch hero film.'
     }
