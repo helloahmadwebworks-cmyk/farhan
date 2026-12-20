@@ -758,6 +758,10 @@ textarea {
   gap: 24px;
 }
 
+#capabilities .bento-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .bento-card {
   padding: 32px;
   border-radius: var(--radius-panel);
@@ -1909,6 +1913,10 @@ textarea {
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1024px) {
+  #capabilities .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .process-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1967,6 +1975,7 @@ textarea {
 
   .portfolio-grid,
   .bento-grid,
+  #capabilities .bento-grid,
   .testimonials-grid,
   .process-grid,
   .modal-meta-row {
