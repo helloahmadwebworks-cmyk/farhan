@@ -10,10 +10,10 @@
   if (reducedMotion) return;
 
   const PALETTE = [
-    [0.90, 0.66, 0.24], // #E5A93C Amber
-    [0.86, 0.24, 0.16], // Subtle Crimson Red
-    [0.96, 0.78, 0.38], // Warm Gold
-    [0.65, 0.42, 0.16]  // Deep Bronze
+    [0.92, 0.14, 0.14], // Bold Crimson Red
+    [0.78, 0.08, 0.12], // Deep Studio Red
+    [0.98, 0.98, 0.99], // Crisp White
+    [0.95, 0.25, 0.25]  // Bright Red
   ];
 
   function pickColor(scale = 0.22) {
@@ -429,7 +429,7 @@
 
     window.addEventListener('mousemove', (e) => {
       updatePointer(e.clientX, e.clientY);
-      if (Math.random() < 0.08) pointer.color = pickColor(0.2);
+      if (Math.random() < 0.16) pointer.color = pickColor(0.22);
     }, { passive: true });
 
     window.addEventListener('mousedown', (e) => {
