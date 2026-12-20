@@ -271,13 +271,14 @@
   const inqName = document.getElementById('inqName');
 
   function openInquiryDrawer(preselectedService) {
-    if (!projectModal.hidden) closeProjectModal();
+    if (projectModal && !projectModal.hidden) closeProjectModal();
     if (preselectedService && inqService) {
       const matchOption = Array.from(inqService.options).find((o) =>
         preselectedService.toLowerCase().includes(o.value.toLowerCase().split(' ')[0])
       );
       if (matchOption) inqService.value = matchOption.value;
     }
+    if (!inquiryDrawer) return;
     inquiryDrawer.hidden = false;
     document.body.style.overflow = 'hidden';
     if (lenis) lenis.stop();
@@ -312,14 +313,35 @@
   }
 
   document.addEventListener('keydown', (e) => {
-    if (!projectModal.hidden) {
+    if (projectModal && !projectModal.hidden) {
       if (e.key === 'Escape') closeProjectModal();
       if (e.key === 'ArrowLeft') renderProjectModal(activeProjectIndex - 1);
       if (e.key === 'ArrowRight') renderProjectModal(activeProjectIndex + 1);
-    } else if (!inquiryDrawer.hidden && e.key === 'Escape') {
+    } else if (inquiryDrawer && !inquiryDrawer.hidden && e.key === 'Escape') {
       closeInquiryDrawer();
     }
   });
+
+  /* ========================================================================
+     5B. MOBILE HEADER MENU TOGGLE
+     ======================================================================== */
+  const mobileNavToggle = document.getElementById('mobileNavToggle');
+  const mobileNavPanel = document.getElementById('mobileNavPanel');
+
+  if (mobileNavToggle && mobileNavPanel) {
+    mobileNavToggle.addEventListener('click', () => {
+      const isOpen = mobileNavPanel.hidden;
+      mobileNavPanel.hidden = !isOpen;
+      mobileNavToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileNavPanel.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNavPanel.hidden = true;
+        mobileNavToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
 
   if (inquiryForm && drawerStatus) {
     inquiryForm.addEventListener('submit', (e) => {
